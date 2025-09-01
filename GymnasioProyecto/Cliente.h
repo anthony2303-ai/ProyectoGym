@@ -58,3 +58,5 @@ public:
 	void setMedicionMuslo(float);
 	string toString() const;
 };
+
+int a;
