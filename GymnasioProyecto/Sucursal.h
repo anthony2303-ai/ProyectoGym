@@ -1,11 +1,8 @@
 #pragma once
 #include <iostream>
-#include <string>
-#include <sstream>
-
 using namespace std;
 
-class Sucursal{
+class Sucursal {
 private:
 	int codigo;
 	string provincia;
@@ -15,21 +12,16 @@ private:
 public:
 	Sucursal();
 	Sucursal(int, string, string, string, int);
-
-	~Sucursal();//No se que tan nesesario sea
-
-	void setCodigo(int);
-	void setProvincia(string);
-	void setCanton(string);
-	void setCorreo(string);
-	void setTelefono(int);
-
+	virtual ~Sucursal();
 	int getCodigo();
 	string getProvincia();
 	string getCanton();
 	string getCorreo();
 	int getTelefono();
-
-
+	void setCodigo(int);
+	void setProvincia(string);
+	void setCanton(string);
+	void setCorreo(string);
+	void setTelefono(int);
+	string toString() const;
 };
-
