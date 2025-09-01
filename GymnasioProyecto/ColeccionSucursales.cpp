@@ -5,27 +5,34 @@ using namespace std;
 
 ColeccionSucursales::ColeccionSucursales() {
 	can = 0;
-	tam = 20;
+	for (int i = 0; i < 30; i++) {
+		sucursales[i] = nullptr;
+	}
 }
 
-ColeccionSucursales::~ColeccionSucursales() {}
-
-void ColeccionSucursales::setCan(int can) {
-	this->can = can;
+ColeccionSucursales::~ColeccionSucursales() {
+	for (int i = 0; i < 30; i++) {
+		delete sucursales[i];
+	}
+	delete[] sucursales;
 }
 
-void ColeccionSucursales::setTam(int tam) {
-	this->tam = tam;
-}
 
 void ColeccionSucursales::agregarSucursal(Sucursal* sucursal) {
-	if (sucursal != nullptr && can < tam) {
+	if (sucursal != nullptr && can < 30) {
 		sucursales[can] = sucursal;
 		can++;
 	}
 }
 
-void ColeccionSucursales::eliminarSucursal(Sucursal* sucursal) {}
+void ColeccionSucursales::eliminarSucursal(int codigo) {
+	for (int i = 0; i < can; i++) {
+		if (codigo == sucursales[i]->getCodigo()) {
+			delete sucursales[i];
+		}
+	}
+
+}
 
 string ColeccionSucursales::toString() const {
 	stringstream s;

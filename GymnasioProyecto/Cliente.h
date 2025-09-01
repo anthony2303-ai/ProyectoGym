@@ -1,4 +1,4 @@
-#pragma once
+/*#pragma once
 #include <iostream>
 #include "instructor.h"
 #include "Sucursal.h"
@@ -58,5 +58,4 @@ public:
 	void setMedicionMuslo(float);
 	string toString() const;
 };
-
-int a;
+*/

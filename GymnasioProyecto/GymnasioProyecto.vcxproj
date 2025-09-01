@@ -27,6 +27,7 @@
   <ItemGroup>
     <ClCompile Include="ColeccionSucursales.cpp" />
     <ClCompile Include="Instructor.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="Sucursal.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
