@@ -3,23 +3,31 @@
 #include "Sucursal.h"
 using namespace std;
 
-Sucursal::Sucursal() {
-	codigo = 0;
-	provincia = "";
-	canton = "";
-	correo = "";
-	telefono = 0;
-}
-
 Sucursal::Sucursal(int codigo, string provincia, string canton, string correo, int telefono) {
+	can = 0;
 	this->codigo = codigo;
 	this->provincia = provincia;
 	this->canton = canton;
 	this->correo = correo;
 	this->telefono = telefono;
+
+	for (int i = 0; i < 20; i++) {
+		instructores[i] = nullptr;
+		clientes[i] = nullptr;
+		clases[i] = nullptr;
+	}
 }
 
-Sucursal::~Sucursal() {}
+Sucursal::~Sucursal() {
+	for (int i = 0; i < can; i++) {
+		delete instructores[i];
+		delete clientes[i];
+		delete clases[i];
+	}
+	delete[] instructores;
+	delete[] clientes;
+	delete[] clases;
+}
 
 int Sucursal::getCodigo() {
 	return codigo;
@@ -53,7 +61,7 @@ void Sucursal::setCanton(string canton) {
 	this->canton = canton;
 }
 
-void Sucursal::setCorreo(string correo) {
+void Sucursal::setCorreo(string) {
 	this->correo = correo;
 }
 
@@ -63,10 +71,32 @@ void Sucursal::setTelefono(int telefono) {
 
 string Sucursal::toString() const {
 	stringstream s;
-	s << "El código de la sucursal es: " << codigo << endl
-		<< "La sucursal está en la provincia de: " << provincia << endl
-		<< "La sucursal está en el cantón de: " << canton << endl
+	s << "El codigo de la sucursal es: " << codigo << endl
+		<< "La provincia donde esta la sucursal es: " << provincia << endl
+		<< "El canton donde esta la sucursal es: " << canton << endl
 		<< "El correo de la sucursal es: " << correo << endl
 		<< "El telefono de la sucursal es: " << telefono << endl;
 	return s.str();
 }
+
+Instructor* Sucursal::buscarInstructor(string nombre) {
+	for (int i = 0; i < can; i++) {
+		if (instructores[i]->getNombre() == nombre) {
+			return instructores[i];
+		}
+	}
+	return nullptr;
+}
+
+void Sucursal::eliminarInstructor(int cedula) {
+	for (int i = 0; i < can; i++) {
+		if (instructores[i]->getCedula() == cedula) {
+			delete instructores[i];
+		
+			for (int j = i; j < can; j++) {
+				instructores[i] = instructores[i + 1];
+				can--;
+			}
+	}
+}
+

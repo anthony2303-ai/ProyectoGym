@@ -19,15 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Cliente.h" />
-    <ClInclude Include="ColeccionSucursales.h" />
-    <ClInclude Include="Instructor.h" />
     <ClInclude Include="Sucursal.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ColeccionSucursales.cpp" />
-    <ClCompile Include="Instructor.cpp" />
-    <ClCompile Include="main.cpp" />
     <ClCompile Include="Sucursal.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

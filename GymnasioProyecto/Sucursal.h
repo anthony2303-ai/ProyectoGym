@@ -4,13 +4,16 @@ using namespace std;
 
 class Sucursal {
 private:
+	int can;
 	int codigo;
 	string provincia;
 	string canton;
 	string correo;
 	int telefono;
+	Instructor** instructores;
+	Cliente** clientes;
+	Clase** clases;
 public:
-	Sucursal();
 	Sucursal(int, string, string, string, int);
 	virtual ~Sucursal();
 	int getCodigo();
@@ -24,4 +27,14 @@ public:
 	void setCorreo(string);
 	void setTelefono(int);
 	string toString() const;
+	Instructor* buscarInstructor(string);
+	void eliminarInstructor(int);
+	void insertarCliente(Cliente*);
+	Cliente* buscarCliente(int);
+	void insertarClase(Clase*);
+	Clase* buscarClase(int);
+	void eliminarClase(int);
+	int getCantidadInstructores();
+	int getCantidadClientes();
+	int getCantidadClases();
 };
