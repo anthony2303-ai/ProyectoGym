@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include "Cliente.h"
 using namespace std;
 
 class Sucursal {
@@ -30,7 +31,7 @@ public:
 	Instructor* buscarInstructor(string);
 	void eliminarInstructor(int);
 	void insertarCliente(Cliente*);
-	Cliente* buscarCliente(int);
+	Cliente* buscarCliente(string);
 	void insertarClase(Clase*);
 	Clase* buscarClase(int);
 	void eliminarClase(int);

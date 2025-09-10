@@ -1,6 +1,7 @@
 #include <iostream>
 #include <sstream>
 #include "Sucursal.h"
+#include "Cliente.h"
 using namespace std;
 
 Sucursal::Sucursal(int codigo, string provincia, string canton, string correo, int telefono) {
@@ -92,11 +93,32 @@ void Sucursal::eliminarInstructor(int cedula) {
 	for (int i = 0; i < can; i++) {
 		if (instructores[i]->getCedula() == cedula) {
 			delete instructores[i];
-		
+
 			for (int j = i; j < can; j++) {
 				instructores[i] = instructores[i + 1];
 				can--;
 			}
+		}
 	}
 }
 
+void Sucursal::insertarCliente(Cliente* cliente) {
+	for (int i = 0; i < can; i++) {
+		if (clientes[i] == nullptr) {
+			clientes[i] = cliente;
+			can++;
+		}
+	}
+}
+
+Cliente* Sucursal::buscarCliente(string correo) {
+	for (int i = 0; i < can; i++) {
+		if (clientes[i]->getCorreo() == correo) {
+			return clientes[i];
+		}
+	}
+	return nullptr;
+}
+
+void Sucursal::insertarClase(Clase* clase) {
+}
