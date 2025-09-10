@@ -1,5 +1,8 @@
 #pragma once
 #include <iostream>
+#include <string>
+#include <sstream>
+#include "Instructor.h"
 #include "Cliente.h"
 using namespace std;
 
@@ -14,8 +17,13 @@ private:
 	Instructor** instructores;
 	Cliente** clientes;
 	Clase** clases;
+	int cantidadClientes;
+	int tamanoClientes;
+	int cantidadInstructores;
+	int tamanoInstructores;
+
 public:
-	Sucursal(int, string, string, string, int);
+	Sucursal(int, int, int, string, string, string, int);
 	virtual ~Sucursal();
 	int getCodigo();
 	string getProvincia();
@@ -28,6 +36,7 @@ public:
 	void setCorreo(string);
 	void setTelefono(int);
 	string toString() const;
+	void insertarInstructor(Instructor*);
 	Instructor* buscarInstructor(string);
 	void eliminarInstructor(int);
 	void insertarCliente(Cliente*);
@@ -35,7 +44,8 @@ public:
 	void insertarClase(Clase*);
 	Clase* buscarClase(int);
 	void eliminarClase(int);
-	int getCantidadInstructores();
-	int getCantidadClientes();
-	int getCantidadClases();
+	Cliente** listaClientesPorInstructor(Instructor*, int&);
+	Cliente** listaClientesPorSucursal(Sucursal*, int&);
+	Instructor** listaInstructoresPorSucursal(Sucursal*, int&);
+	Instructor** listaInstructoresPorEspecialidad(Sucursal*, int&);
 };

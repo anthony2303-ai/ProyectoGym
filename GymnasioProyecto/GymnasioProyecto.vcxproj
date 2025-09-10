@@ -25,6 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Cliente.cpp" />
+    <ClCompile Include="Instructor.cpp" />
     <ClCompile Include="Sucursal.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

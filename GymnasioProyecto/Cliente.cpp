@@ -1,15 +1,21 @@
 #include <iostream>
+#include <string>
 #include <sstream>
+#include "Sucursal.h"
+#include "Instructor.h"
 #include "Cliente.h"
 using namespace std;
 
-Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo) {
+Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, Instructor* instructorAsignado, Sucursal* sucursalAsignada) {
+	can = 0;
 	this->cedula = cedula;
 	this->nombre = nombre;
 	this->telefono = telefono;
 	this->correo = correo;
 	this->fechaNacimiento = fechaNacimiento;
 	this->sexo = sexo;
+	instructor = instructorAsignado;
+	sucursal = sucursalAsignada;
 }
 
 Cliente::~Cliente() {}
@@ -69,6 +75,16 @@ string Cliente::toString() const {
 		<< "El telefono del cliente es: " << telefono << endl
 		<< "El correo del cliente es: " << correo << endl
 		<< "La fecha de nacimiento del cliente es: " << fechaNacimiento << endl
-		<< "El sexo del cliente es: " << sexo << endl;
+		<< "El sexo del cliente es: " << sexo << endl
+		<< "El instructor asignado del cliente es: " << instructor->toString() << endl
+		<< "La sucursal asignada del cliente es: " << sucursal->toString() << endl;
 	return s.str();
+}
+
+Sucursal* Cliente::getSucursal() const {
+	return sucursal;
+}
+
+Instructor* Cliente::getInstructor() const {
+	return instructor;
 }
