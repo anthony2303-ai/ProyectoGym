@@ -4,6 +4,7 @@
 #include <sstream>
 #include "Instructor.h"
 #include "Cliente.h"
+#include "Clase.h"
 using namespace std;
 
 class Sucursal {

@@ -88,6 +88,7 @@ void Instructor::ingresarEspecialidad(string especialidad) {
 	if (cantidadEspecialidades < 8 && buscarEspecialidad(especialidad) == false) {
 		especialidades[cantidadEspecialidades] = especialidad;
 	}
+	cantidadEspecialidades++;
 }
 
 string Instructor::toString() const {

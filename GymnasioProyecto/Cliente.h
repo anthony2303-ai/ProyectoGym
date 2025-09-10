@@ -4,6 +4,8 @@
 #include <sstream>
 #include "Sucursal.h"
 #include "Instructor.h"
+#include "Clase.h"
+#include "Ejercicio.h"
 using namespace std;
 
 class Cliente {
@@ -15,6 +17,7 @@ private:
 	string correo;
 	string fechaNacimiento;
 	char sexo;
+	string fechaInscripcion;
 	Instructor* instructor;
 	Sucursal* sucursal;
 	ColeccionReporte reporte;
