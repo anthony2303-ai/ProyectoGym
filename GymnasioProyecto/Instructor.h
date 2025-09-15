@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
-#include "Sucursal.h"
+
 using namespace std;
 
 class Instructor {
@@ -14,11 +14,9 @@ private:
 	string fechaNacimiento;
 	string especialidades[8];
 	int cantidadEspecialidades;
-	Cliente* cliente;
-	Sucursal* sucursal;
-	Clase* clase;
 public:
-	Instructor(int, string, int, string, string, int, string, Sucursal*);
+	Instructor(int, string, int, string, string, int, string);
+	Instructor();
 	virtual ~Instructor();
 	int getCedula();
 	string getNombre();
@@ -30,7 +28,7 @@ public:
 	void setTelefono(int);
 	void setCorreo(string);
 	void setFechaNacimiento(string);
-	Sucursal* getSucursal() const;
+	
 	string toString() const;
 	void buscarNombreEspecialidad(string);
 	bool buscarEspecialidad(string);
@@ -38,7 +36,7 @@ public:
 	void eliminarEspecialidad(string);
 	string listarEspecialidades();
 	int getEdad();
-	void asignarClase(Clase*);
-	void removerClase(Cliente*);
-	Clase** getClasesAsignadas(Cliente*);
+	
+	
+	
 };

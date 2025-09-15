@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
-#include "Sucursal.h"
+
 #include "Instructor.h"
 #include "Clase.h"
 #include "Ejercicio.h"
@@ -10,7 +10,6 @@ using namespace std;
 
 class Cliente {
 private:
-	int can;
 	int cedula;
 	string nombre;
 	int telefono;
@@ -19,12 +18,14 @@ private:
 	char sexo;
 	string fechaInscripcion;
 	Instructor* instructor;
-	Sucursal* sucursal;
-	ColeccionReporte reporte;
+	//ColeccionReporte reporte;
 	Ejercicio** rutina;
+	int canRutina;
 	Clase** clases;
+	int canClases;
 public:
-	Cliente(int, string, int, string, string, char, Instructor*, Sucursal*);
+	Cliente(int, string, int, string, string, char, string, Instructor* /*,ColeccionReporte*/);
+	Cliente();
 	virtual ~Cliente();
 	int getCedula();
 	string getNombre();
@@ -38,7 +39,7 @@ public:
 	void setCorreo(string);
 	void setFechaNacimiento(string);
 	void setSexo(char);
-	Sucursal* getSucursal() const;
+	
 	Instructor* getInstructor() const;
 	string toString() const;
 };

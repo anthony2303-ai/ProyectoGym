@@ -9,7 +9,6 @@ using namespace std;
 
 class Sucursal {
 private:
-	int can;
 	int codigo;
 	string provincia;
 	string canton;
@@ -17,6 +16,7 @@ private:
 	int telefono;
 	Instructor** instructores;
 	Cliente** clientes;
+	int canClases;
 	Clase** clases;
 	int cantidadClientes;
 	int tamanoClientes;
@@ -25,6 +25,7 @@ private:
 
 public:
 	Sucursal(int, int, int, string, string, string, int);
+	Sucursal();
 	virtual ~Sucursal();
 	int getCodigo();
 	string getProvincia();
@@ -44,9 +45,9 @@ public:
 	Cliente* buscarCliente(string);
 	void insertarClase(Clase*);
 	Clase* buscarClase(int);
-	void eliminarClase(int);
+	
 	Cliente** listaClientesPorInstructor(Instructor*, int&);
-	Cliente** listaClientesPorSucursal(Sucursal*, int&);
+	Cliente** listaClientesPorSucursal(int&);
 	Instructor** listaInstructoresPorSucursal(Sucursal*, int&);
 	Instructor** listaInstructoresPorEspecialidad(Sucursal*, int&);
 };

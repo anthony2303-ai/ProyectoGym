@@ -6,8 +6,8 @@
 #include "Cliente.h"
 using namespace std;
 
-Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, Instructor* instructorAsignado, Sucursal* sucursalAsignada) {
-	can = 0;
+Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, string fechaInscripcion, Instructor* instructorAsignado/*, ColeccionReporte reporte*/) {
+	this->fechaInscripcion = fechaInscripcion;
 	this->cedula = cedula;
 	this->nombre = nombre;
 	this->telefono = telefono;
@@ -15,7 +15,41 @@ Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string 
 	this->fechaNacimiento = fechaNacimiento;
 	this->sexo = sexo;
 	instructor = instructorAsignado;
-	sucursal = sucursalAsignada;
+	//this->reporte = reporte;
+	canClases = 0;
+	canRutina = 0;
+	clases = new Clase * [3];
+	for (int i = 0;i < 3;i++) {
+		clases[i] = nullptr;
+	}
+	rutina = new Ejercicio * [3];
+	for (int i = 0; i < 3;i++) {
+		rutina = nullptr;
+	}
+
+}
+
+Cliente::Cliente() {
+	cedula = 0;
+	nombre = "";
+	fechaInscripcion = "";
+	telefono = 0;
+	correo = "";
+	fechaNacimiento = "";
+	sexo = '-';
+	instructor = new Instructor();
+	//reporte = reporte();
+	canClases = 0;
+	canRutina = 0;
+	clases = new Clase * [3];
+	for (int i = 0;i < 3;i++) {
+		clases[i] = nullptr;
+	}
+	rutina = new Ejercicio * [3];
+	for (int i = 0; i < 3;i++) {
+		rutina = nullptr;
+	}
+
 }
 
 Cliente::~Cliente() {}
@@ -76,13 +110,8 @@ string Cliente::toString() const {
 		<< "El correo del cliente es: " << correo << endl
 		<< "La fecha de nacimiento del cliente es: " << fechaNacimiento << endl
 		<< "El sexo del cliente es: " << sexo << endl
-		<< "El instructor asignado del cliente es: " << instructor->toString() << endl
-		<< "La sucursal asignada del cliente es: " << sucursal->toString() << endl;
+		<< "El instructor asignado del cliente es: " << instructor->toString() << endl;
 	return s.str();
-}
-
-Sucursal* Cliente::getSucursal() const {
-	return sucursal;
 }
 
 Instructor* Cliente::getInstructor() const {

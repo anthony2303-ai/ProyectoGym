@@ -6,7 +6,7 @@
 
 using namespace std;
 
-class Clase{
+class Clase {
 private:
 	int codigo;
 	int capacidad;

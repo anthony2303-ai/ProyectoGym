@@ -5,14 +5,14 @@
 #include "Sucursal.h"
 using namespace std;
 
-Instructor::Instructor(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, int cantidadEspecialidades, string especialidad1, Sucursal* sucursalAsignada) {
+Instructor::Instructor(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, int cantidadEspecialidades, string especialidad1) {
 	this->cedula = cedula;
 	this->nombre = nombre;
 	this->telefono = telefono;
 	this->correo = correo;
+	cantidadEspecialidades = 0;
 	this->fechaNacimiento = fechaNacimiento;
 	if (cantidadEspecialidades > 0) {
-		this->cantidadEspecialidades = cantidadEspecialidades;
 		especialidades[0] = especialidad1;
 		cantidadEspecialidades++;
 	}
@@ -21,8 +21,18 @@ Instructor::Instructor(int cedula, string nombre, int telefono, string correo, s
 		especialidades[0] = especialidad1;
 		cantidadEspecialidades++;
 	}
+}
 
-	sucursal = sucursalAsignada;
+Instructor::Instructor() {
+	cedula = 0;
+	nombre = "";
+	telefono = 0;
+	correo = "";
+	fechaNacimiento = "";
+	for (int i = 0;i < 8; i++) {
+		especialidades[i] = " ";
+	}
+	cantidadEspecialidades = 0;
 }
 
 Instructor::~Instructor() {}
@@ -67,10 +77,6 @@ void Instructor::setFechaNacimiento(string fechaNacimiento) {
 	this->fechaNacimiento = fechaNacimiento;
 }
 
-Sucursal* Instructor::getSucursal() const {
-	return sucursal;
-}
-
 void Instructor::buscarNombreEspecialidad(string especialidad) {
 }
 
@@ -97,8 +103,7 @@ string Instructor::toString() const {
 		<< "El nombre del instructor es: " << nombre << endl
 		<< "El telefono del instructor es: " << telefono << endl
 		<< "El correo del instructor es: " << correo << endl
-		<< "La fecha de nacimiento del instructor es: " << fechaNacimiento << endl
-		<< "La sucursal asignada del instructor es: " << sucursal->toString() << endl;
+		<< "La fecha de nacimiento del instructor es: " << fechaNacimiento << endl;
 
 	for (int i = 0; i < cantidadEspecialidades; i++) {
 		s << "La especialidad " << i + 1 << "del instructor es: " << especialidades[i] << endl;
