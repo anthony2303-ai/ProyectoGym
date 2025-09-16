@@ -19,7 +19,7 @@ private:
 	float medidasMuslo;
 public:
 	Reporte();
-	Reporte(string, int, float, float, float, float, float, float, float, float, Instructor*, Cliente*);
+	Reporte(string, int, float, float, float, float, float, float, float, float, Cliente*);
 	virtual ~Reporte();
 	string getFechaReporte();
 	int getEdadCliente();
