@@ -7,15 +7,11 @@ using namespace std;
 class Reporte {
 private:
 	string fechaReporte;
-	string nombreCliente;
-	int codigoCliente;
 	float alturaCliente;
 	float pesoCliente;
-	char sexoCliente;
 	int edadCliente;
 	float porcentajeMusculo;
 	float grasaViceral;
-	Instructor* instructor;
 	Cliente* cliente;
 	float medidasCintura;
 	float medidasCadera;
