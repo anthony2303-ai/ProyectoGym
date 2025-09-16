@@ -18,11 +18,10 @@ Reporte::Reporte() {
 	medidasCadera = 0.0;
 	medidasPecho = 0.0;
 	medidasMuslo = 0.0;
-	instructor = nullptr;
 	cliente = nullptr;
 }
 
-Reporte::Reporte(string fechaReporte, int edadCliente, float alturaCliente, float pesoCliente, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Instructor* instructor, Cliente* cliente) {
+Reporte::Reporte(string fechaReporte, int edadCliente, float alturaCliente, float pesoCliente, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Cliente* cliente) {
 	this->fechaReporte = fechaReporte;
 	this->edadCliente = edadCliente;
 	this->alturaCliente = alturaCliente;
@@ -33,7 +32,6 @@ Reporte::Reporte(string fechaReporte, int edadCliente, float alturaCliente, floa
 	this->medidasCadera = medidasCadera;
 	this->medidasPecho = medidasPecho;
 	this->medidasMuslo = medidasMuslo;
-	this->instructor = instructor;
 	this->cliente = cliente;
 }
 
@@ -75,10 +73,6 @@ float Reporte::getMedidasPecho() {
 
 float Reporte::getMedidasMuslo() {
 	return medidasMuslo;
-}
-
-Instructor* Reporte::getInstructor() {
-	return instructor;
 }
 
 Cliente* Reporte::getCliente() {
@@ -123,10 +117,6 @@ void Reporte::setMedidasPecho(float medidasPecho) {
 
 void Reporte::setMedidasMuslo(float medidasMuslo) {
 	this->medidasMuslo = medidasMuslo;
-}
-
-void Reporte::setInstructor(Instructor* instructor) {
-	this->instructor = instructor;
 }
 
 void Reporte::setCliente(Cliente* cliente) {
