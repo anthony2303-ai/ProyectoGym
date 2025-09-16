@@ -13,13 +13,10 @@ public:
 	Ejercicio();
 	Ejercicio(string, string);
 	~Ejercicio();
-
-	void setNombre(string);
-	void setTipo(string);
-
 	string getNombre();
 	string getTipo();
-
+	void setNombre(string);
+	void setTipo(string);
 	string toString() const;
 };
 

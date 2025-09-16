@@ -21,19 +21,23 @@
   <ItemGroup>
     <ClInclude Include="Clase.h" />
     <ClInclude Include="Cliente.h" />
+    <ClInclude Include="ColeccionReportes.h" />
     <ClInclude Include="Ejercicio.h" />
     <ClInclude Include="Gimnasio.h" />
     <ClInclude Include="Instructor.h" />
+    <ClInclude Include="Reporte.h" />
     <ClInclude Include="Sucursal.h" />
     <ClInclude Include="Vista.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Clase.cpp" />
     <ClCompile Include="Cliente.cpp" />
+    <ClCompile Include="ColeccionReportes.cpp" />
     <ClCompile Include="Ejercicio.cpp" />
     <ClCompile Include="Gimnasio.cpp" />
     <ClCompile Include="Instructor.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Reporte.cpp" />
     <ClCompile Include="Sucursal.cpp" />
     <ClCompile Include="Vista.cpp" />
   </ItemGroup>

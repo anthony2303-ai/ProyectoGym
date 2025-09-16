@@ -1,0 +1,52 @@
+#include <iostream>
+#include <sstream>
+#include "ColeccionReportes.h"
+using namespace std;
+
+ColeccionReportes::ColeccionReportes() {
+	can = 0;
+	reportes = new Reporte * [10];
+	for (int i = 0; i < 10; i++) {
+		reportes[i] = nullptr;
+	}
+}
+
+ColeccionReportes::ColeccionReportes(Reporte* reporte) {
+	can = 0;
+	reportes = new Reporte * [10];
+	reportes[0] = reporte;
+	for (int i = 1; i < 10; i++) {
+		reportes[i] = nullptr;
+	}
+}
+
+ColeccionReportes::~ColeccionReportes() {
+	for (int i = 0; i < 10; i++) {
+		delete reportes[i];
+	}
+	delete[] reportes;
+}
+
+void ColeccionReportes::insertarReporte(Reporte* reporte) {
+	if (can < 10) {
+		reportes[can] = reporte;
+		can++;
+	}
+}
+
+void ColeccionReportes::eliminarReporte(int posicion) {
+	delete reportes[posicion];
+
+	for (int i = posicion; i < can; i++) {
+		reportes[i] = reportes[i + 1];
+	}
+	can--;
+}
+
+string ColeccionReportes::toString() const {
+	stringstream s;
+	for (int i = 0; i < can; i++) {
+		s << "El reporte número " << i + 1 << " es: " << reportes[i]->toString();
+	}
+	return s.str();
+}

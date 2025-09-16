@@ -8,7 +8,7 @@
 Gimnasio::Gimnasio() {
 	canSucursales = 0;
 	sucursales = new Sucursal * [30];
-	for (int i = 0;i < 30;i++) {
+	for (int i = 0; i < 30; i++) {
 		sucursales[i] = nullptr;
 	}
 }
@@ -20,24 +20,24 @@ Gimnasio::~Gimnasio() {
 	delete[] sucursales;
 }
 
-void Gimnasio::agregarSucursal(Sucursal* s) {
+void Gimnasio::agregarSucursal(Sucursal* sucursal) {
 	if (canSucursales < 30) {
-		sucursales[canSucursales] = s;
+		sucursales[canSucursales] = sucursal;
 	}
 }
 
-void Gimnasio::agregarInstructorASucursal(int cod, Instructor* ins) {
-	for (int i=0 ;i < canSucursales;i++) {
-		if (sucursales[i]->getCodigo() == cod) {
-			sucursales[i]->insertarInstructor(ins);
+void Gimnasio::agregarInstructorASucursal(int codigo, Instructor* instructor) {
+	for (int i = 0;  i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codigo) {
+			sucursales[i]->insertarInstructor(instructor);
 		}
 	}
 }
 
-void Gimnasio::agregarClienteASucursales(int cod, Cliente* cli) {
+void Gimnasio::agregarClienteASucursales(int codigo, Cliente* cliente) {
 	for (int i = 0; i < canSucursales; i++) {
-		if (sucursales[i]->getCodigo() == cod) {
-			sucursales[i]->insertarCliente(cli);
+		if (sucursales[i]->getCodigo() == codigo) {
+			sucursales[i]->insertarCliente(cliente);
 		}
 	}
 }

@@ -42,7 +42,7 @@ Cliente::Cliente() {
 	canClases = 0;
 	canRutina = 0;
 	clases = new Clase * [3];
-	for (int i = 0;i < 3;i++) {
+	for (int i = 0; i < 3; i++) {
 		clases[i] = nullptr;
 	}
 	rutina = new Ejercicio * [3];
