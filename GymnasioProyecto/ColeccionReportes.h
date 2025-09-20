@@ -9,9 +9,11 @@ private:
 	int can;
 public:
 	ColeccionReportes();
-	ColeccionReportes(Reporte*);
+	//ColeccionReportes(Reporte*);
 	virtual ~ColeccionReportes();
 	void insertarReporte(Reporte*);
 	void eliminarReporte(int);
 	string toString() const;
+	void ordenarPorFecha();
+
 };

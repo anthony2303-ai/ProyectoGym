@@ -9,21 +9,24 @@ using namespace std;
 class Gimnasio{
 private:
 	Sucursal** sucursales;
-	//Ejercicio** ejercicios;
+	Ejercicio** ejercicios;
 	int canSucursales;
-	//int canEjercicios;
+	int canEjercicios;
 public:
 	Gimnasio();
 	~Gimnasio();
-	void agregarSucursal(Sucursal*);
-	void agregarInstructorASucursal(int,Instructor*);
-	void agregarClienteASucursales(int, Cliente*);
-	string mostrarClientesPorSucursal(int);
-	string mostrarClienteEspecifico(string);
-	string mostrarClientesPorInstructor(string);
-	string mostrarInstructoresPorSucursal(string);
-	string mostrarInstructoresPorEspecialidad(string);
-	//void ingresarReporteClienteEspecifico(string id, Reporte);
+	bool agregarEjercicio(Ejercicio*);
+	bool agregarSucursal(Sucursal*);
+	bool agregarInstructorASucursal(int,Instructor*);
+	bool agregarClienteASucursales(int, Cliente*);
+	bool mostrarClientesPorSucursal(int);
+	void mostrarClienteEspecifico(string);
+	void mostrarClientesPorInstructor(int);
+	bool mostrarInstructoresPorSucursal(int);
+	void mostrarInstructoresPorEspecialidad(string);
+	void ingresarReporteClienteEspecifico(string, int, Reporte*);
+	void mostrarHistrorialReportesOrdenado(string);
+
 
 };
 

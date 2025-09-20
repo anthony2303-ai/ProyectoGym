@@ -30,12 +30,12 @@ Sucursal::Sucursal(int tamanoClientes, int tamanoInstructores, int codigo, strin
 	}
 }
 
-Sucursal::Sucursal() {
+Sucursal::Sucursal(int tamanoClientes, int tamanoInstructores) {
 	cantidadClientes = 0;
 	cantidadInstructores = 0;
 	canClases = 0;
-	tamanoClientes = 20;
-	tamanoInstructores = 20;
+	this->tamanoClientes = tamanoClientes;
+	this->tamanoInstructores = tamanoInstructores;
 	codigo = 0;
 	provincia = "";
 	canton = "";
@@ -92,6 +92,38 @@ int Sucursal::getCodigo() {
 	return codigo;
 }
 
+string Sucursal::getProvincia() {
+	return provincia;
+}
+
+string Sucursal::getCanton() {
+	return canton;
+}
+
+string Sucursal::getCorreo() {
+	return correo;
+}
+
+int Sucursal::getTelefono() {
+	return telefono;
+}
+
+void Sucursal::setCanton(string canton){
+	this->canton = canton;
+}
+void Sucursal::setCodigo(int codigo){
+	this->codigo = codigo;
+}
+void Sucursal::setCorreo(string correo) {
+	this->correo = correo;
+}
+void Sucursal::setProvincia(string provincia) {
+	this->provincia = provincia;
+}
+void Sucursal::setTelefono(int tel) {
+	telefono = tel;
+}
+
 void Sucursal::eliminarInstructor(int cedula) {
 	for (int i = 0; i < cantidadInstructores; i++) {
 		if (instructores[i]->getCedula() == cedula) {
@@ -114,6 +146,65 @@ void Sucursal::insertarCliente(Cliente* cliente) {
 	}
 }
 
+
+void Sucursal::insertarClase(Clase* clase) {
+	if (canClases < 8) {
+		clases[canClases] = clase;
+		canClases++;
+	}
+}
+
+string Sucursal::listaClientesPorInstructor(int cod) {
+	stringstream s;
+
+	for (int i = 0; i < cantidadClientes;i++) {
+		if (clientes[i]->getInstructor()->getCedula() == cod) {
+			s << "Los clientes asociados al instructor con la cedula: " << cod << " son:" << endl;
+			s << clientes[i]->toString() << endl;
+		}
+	}
+	return s.str();
+}
+
+string Sucursal::listaClientesPorSucursal() {
+	stringstream s;
+		
+		s << "Lista de clientes de la sucursal: " << codigo << endl;
+		for (int i = 0; i < cantidadClientes; i++) {
+			s<<i<<"# " << clientes[i]->toString() << endl;
+			s << "============================================" << endl;
+		}
+
+	
+	return s.str();
+}
+
+string Sucursal::listaInstructoresPorSucursal() {
+	stringstream ss;
+
+		ss << "Lista de instructores de la sucursal: " << codigo << endl;
+		for (int i = 0;i < cantidadInstructores;i++) {
+			ss <<i<<"# " << instructores[i]->toString() << endl;
+			ss << "============================================" << endl;
+		}	
+		return ss.str();
+}
+
+string Sucursal::listaInstructoresPorEspecialidad(string esp) {
+	stringstream s;
+	s << "Lista de instructrores segun especialidad en la sucursal: " << codigo << endl;
+	for (int i = 0; i < cantidadInstructores;i++) {
+		
+		if (instructores[i]->buscarEspecialidad(esp) == true) {
+			s << instructores[i]->toString() << endl;
+		}
+	}
+	s << "=======Fin de la lista de la sucursal N#: "<<codigo << endl;
+	
+	return s.str();
+
+}
+
 Cliente* Sucursal::buscarCliente(string correo) {
 	for (int i = 0; i < cantidadClientes; i++) {
 		if (clientes[i]->getCorreo() == correo) {
@@ -123,33 +214,11 @@ Cliente* Sucursal::buscarCliente(string correo) {
 	return nullptr;
 }
 
-void Sucursal::insertarClase(Clase* clase) {
-	if (canClases < 8) {
-		clases[canClases] = clase;
-		canClases++;
-	}
-}
-
-Cliente** Sucursal::listaClientesPorInstructor(Instructor* instructor, int& cantidad) {
-	Cliente** lista = new Cliente * [cantidadClientes];
-	cantidad = 0;
-
-	for (int i = 0; i < cantidadClientes; i++) {
-		if (clientes[i]->getInstructor() == instructor) {
-			lista[cantidad] = clientes[i];
-			cantidad++;
+Instructor* Sucursal::buscarInstructor(int ced) {
+	for (int i = 0; i < cantidadInstructores; i++) {
+		if (instructores[i]->getCedula() == ced) {
+			return instructores[i];
 		}
 	}
-	return lista;
-}
-
-Cliente** Sucursal::listaClientesPorSucursal(int& cantidad) {
-	Cliente** lista = new Cliente * [cantidadClientes];
-	cantidad = 0;
-
-	for (int i = 0; i < cantidadClientes; i++) {
-		lista[cantidad] = clientes[i];
-		cantidad++;
-	}
-	return lista;
+	return nullptr;
 }

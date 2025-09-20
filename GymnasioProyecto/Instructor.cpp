@@ -77,14 +77,13 @@ void Instructor::setFechaNacimiento(string fechaNacimiento) {
 	this->fechaNacimiento = fechaNacimiento;
 }
 
-void Instructor::buscarNombreEspecialidad(string especialidad) {
-}
 
 bool Instructor::buscarEspecialidad(string especialidad) {
 	bool especialidadEncontrada = false;
-	for (int i = 0; i < cantidadEspecialidades, especialidadEncontrada = false; i++) {
-		if (especialidades[i] == especialidad) {
-			especialidadEncontrada = true;
+	for (int i = 0; i < cantidadEspecialidades; i++) {
+		if (especialidades[i] == especialidad ) {
+				especialidadEncontrada = true;
+				break;
 		}
 	}
 	return especialidadEncontrada;

@@ -6,7 +6,7 @@
 #include "Cliente.h"
 using namespace std;
 
-Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, string fechaInscripcion, Instructor* instructorAsignado/*, ColeccionReporte reporte*/) {
+Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, string fechaInscripcion, Instructor* instructorAsignado, ColeccionReportes reporte) {
 	this->fechaInscripcion = fechaInscripcion;
 	this->cedula = cedula;
 	this->nombre = nombre;
@@ -15,7 +15,7 @@ Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string 
 	this->fechaNacimiento = fechaNacimiento;
 	this->sexo = sexo;
 	instructor = instructorAsignado;
-	//this->reporte = reporte;
+	reporte = reporte;
 	canClases = 0;
 	canRutina = 0;
 	clases = new Clase * [3];
@@ -38,7 +38,7 @@ Cliente::Cliente() {
 	fechaNacimiento = "";
 	sexo = '-';
 	instructor = new Instructor();
-	//reporte = reporte();
+	reporte = ColeccionReportes();
 	canClases = 0;
 	canRutina = 0;
 	clases = new Clase * [3];
@@ -74,6 +74,10 @@ string Cliente::getFechaNacimiento() {
 	return fechaNacimiento;
 }
 
+ColeccionReportes Cliente::getColeccionReportes() {
+	return reporte;
+}
+
 char Cliente::getSexo() {
 	return sexo;
 }
@@ -100,6 +104,10 @@ void Cliente::setFechaNacimiento(string fechaNacimiento) {
 
 void Cliente::setSexo(char sexo) {
 	this->sexo = sexo;
+}
+
+void Cliente::setColeccionReportes(ColeccionReportes r) {
+	reporte = r;
 }
 
 string Cliente::toString() const {

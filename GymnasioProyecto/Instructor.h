@@ -30,13 +30,10 @@ public:
 	void setFechaNacimiento(string);
 	
 	string toString() const;
-	void buscarNombreEspecialidad(string);
+	//void buscarNombreEspecialidad(string);
 	bool buscarEspecialidad(string);
 	void ingresarEspecialidad(string);
 	void eliminarEspecialidad(string);
-	string listarEspecialidades();
-	int getEdad();
-	
-	
+	string listarEspecialidades();	
 	
 };

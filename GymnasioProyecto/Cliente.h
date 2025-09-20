@@ -6,6 +6,7 @@
 #include "Instructor.h"
 #include "Clase.h"
 #include "Ejercicio.h"
+#include "ColeccionReportes.h"
 using namespace std;
 
 class Cliente {
@@ -18,13 +19,13 @@ private:
 	char sexo;
 	string fechaInscripcion;
 	Instructor* instructor;
-	//ColeccionReporte reporte;
+	ColeccionReportes reporte;
 	Ejercicio** rutina;
 	int canRutina;
 	Clase** clases;
 	int canClases;
 public:
-	Cliente(int, string, int, string, string, char, string, Instructor* /*,ColeccionReporte*/);
+	Cliente(int, string, int, string, string, char, string, Instructor* ,ColeccionReportes);
 	Cliente();
 	virtual ~Cliente();
 	int getCedula();
@@ -32,6 +33,7 @@ public:
 	int getTelefono();
 	string getCorreo();
 	string getFechaNacimiento();
+	ColeccionReportes getColeccionReportes();
 	char getSexo();
 	void setCedula(int);
 	void setNombre(string);
@@ -39,7 +41,7 @@ public:
 	void setCorreo(string);
 	void setFechaNacimiento(string);
 	void setSexo(char);
-	
+	void setColeccionReportes(ColeccionReportes r);
 	Instructor* getInstructor() const;
 	string toString() const;
 };

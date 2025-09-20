@@ -4,11 +4,10 @@
 #include <ctime>
 #include "Reporte.h"
 #include "Instructor.h"
-#include "Cliente.h"
 using namespace std;
 
 Reporte::Reporte() {
-	fechaReporte = "";
+	fechaReporte = 0.0;
 	edadCliente = 0;
 	alturaCliente = 0.0;
 	pesoCliente = 0.0;
@@ -18,11 +17,17 @@ Reporte::Reporte() {
 	medidasCadera = 0.0;
 	medidasPecho = 0.0;
 	medidasMuslo = 0.0;
-	cliente = nullptr;
+	sexoCliente = '-';
+	instructor = nullptr;
+	idCliente = 0;
+	nombreCliente = "-";
 }
 
-Reporte::Reporte(string fechaReporte, int edadCliente, float alturaCliente, float pesoCliente, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Cliente* cliente) {
+Reporte::Reporte(float fechaReporte, string nombreC, int edadCliente, float alturaCliente, float pesoCliente, char sexo, int id, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Instructor* inst) {
 	this->fechaReporte = fechaReporte;
+	nombreCliente = nombreC;
+	sexoCliente = sexo;
+	idCliente = id;
 	this->edadCliente = edadCliente;
 	this->alturaCliente = alturaCliente;
 	this->pesoCliente = pesoCliente;
@@ -32,11 +37,21 @@ Reporte::Reporte(string fechaReporte, int edadCliente, float alturaCliente, floa
 	this->medidasCadera = medidasCadera;
 	this->medidasPecho = medidasPecho;
 	this->medidasMuslo = medidasMuslo;
-	this->cliente = cliente;
+	instructor = inst;
 }
 
-string Reporte::getFechaReporte() {
+Reporte::~Reporte(){}
+
+float Reporte::getFechaReporte() {
 	return fechaReporte;
+}
+
+string Reporte::getNombreCliente() {
+	return nombreCliente;
+}
+
+int Reporte::getIdCliente() {
+	return idCliente;
 }
 
 int Reporte::getEdadCliente() {
@@ -49,6 +64,10 @@ float Reporte::getAlturaCliente() {
 
 float Reporte::getPesoCliente() {
 	return pesoCliente;
+}
+
+char Reporte::getSexoCliente() {
+	return sexoCliente;
 }
 
 float Reporte::getPorcentajeMusculo() {
@@ -75,12 +94,24 @@ float Reporte::getMedidasMuslo() {
 	return medidasMuslo;
 }
 
-Cliente* Reporte::getCliente() {
-	return cliente;
+Instructor* Reporte::getInstructor() {
+	return instructor;
 }
 
-void Reporte::setFechaReporte(string fechaReporte) {
+void Reporte::setFechaReporte(float fechaReporte) {
 	this->fechaReporte = fechaReporte;
+}
+
+void Reporte::setNombreCliente(string nombreC) {
+	nombreCliente = nombreC;
+}
+
+void Reporte::setIdCliente(int id) {
+	idCliente = id;
+}
+
+void Reporte::setSexoCliente(char sexo) {
+	sexoCliente = sexo;
 }
 
 void Reporte::setEdadCliente(int edadCliente) {
@@ -119,16 +150,16 @@ void Reporte::setMedidasMuslo(float medidasMuslo) {
 	this->medidasMuslo = medidasMuslo;
 }
 
-void Reporte::setCliente(Cliente* cliente) {
-	this->cliente = cliente;
+void Reporte::setInstructor(Instructor* inst) {
+	instructor = inst;
 }
 
 float Reporte::calcularBaseEdadMetabolica() {
 	float TMB = 0;
-	if (cliente->getSexo() == 'H') {
+	if (sexoCliente == 'H') {
 		TMB = ((10 * pesoCliente) + (6.25 * alturaCliente) - (5 * edadCliente) + 5);
 	}
-	else if (cliente->getSexo() == 'M') {
+	else if (sexoCliente == 'M') {
 		TMB = ((10 * pesoCliente) + (6.25 * alturaCliente) - (5 * edadCliente) - 161);
 	}
 	return TMB;
@@ -178,10 +209,10 @@ string Reporte::mostrarClasificacionIMC() {
 
 float Reporte::calcularGrasaCorporal() {
 	float grasaCorporal = 0;
-	if (cliente->getSexo() == 'H') {
+	if (sexoCliente == 'H') {
 		grasaCorporal = ((1.20 * calcularIMC()) + (0.23 * edadCliente) - (10.8 * 1) - 5.4);
 	}
-	else if (cliente->getSexo() == 'M') {
+	else if (sexoCliente == 'M') {
 		grasaCorporal = ((1.20 * calcularIMC()) + (0.23 * edadCliente) - (10.8 * 2) - 5.4);
 	}
 	return grasaCorporal;
@@ -190,11 +221,11 @@ float Reporte::calcularGrasaCorporal() {
 float Reporte::consumoAdecuadoProteina(bool ejercicioAnteriorAlGimnasio) {
 	float consumoProteina = (0.8 * pesoCliente);
 
-	if (cliente->getSexo() == 'H' && ejercicioAnteriorAlGimnasio == true) {
+	if (sexoCliente == 'H' && ejercicioAnteriorAlGimnasio == true) {
 		consumoProteina += (1.7 + static_cast<float>(rand()) / RAND_MAX * (2.5 - 1.7));
 	}
 
-	else if (cliente->getSexo() == 'M' && ejercicioAnteriorAlGimnasio == true) {
+	else if (sexoCliente == 'M' && ejercicioAnteriorAlGimnasio == true) {
 		consumoProteina += (1.6 + static_cast<float>(rand()) / RAND_MAX * (1.8 - 1.6));
 	}
 	return consumoProteina;
@@ -208,7 +239,9 @@ int Reporte::consumoAdecuadoAgua() {
 string Reporte::toString() {
 	stringstream s;
 	s << "La fecha del reporte de mediciones es: " << fechaReporte << endl
-		<< "La información personal del cliente es: " << cliente->toString() << endl
+		<< "Nombre del cliente: " << nombreCliente << endl
+		<< "ID del cliente: " << idCliente << endl
+		<< "Sexo del cliente (H || M): " << sexoCliente << endl
 		<< "La edad del cliente es: " << edadCliente << endl
 		<< "La altura del cliente es: " << alturaCliente << endl
 		<< "El peso del cliente es: " << pesoCliente << endl
@@ -218,14 +251,16 @@ string Reporte::toString() {
 		<< "El ancho de la cadera del cliente es: " << medidasCadera << endl
 		<< "El ancho del pecho del cliente es: " << medidasPecho << endl
 		<< "El ancho de los muslos del cliente es: " << medidasMuslo << endl
-		<< "La base de la edad metabólica del cliente es: " << calcularBaseEdadMetabolica() << endl;
+		<< "La base de la edad metabólica del cliente es: " << calcularBaseEdadMetabolica() << endl
+		<< endl << "Este reporte fue elaborado por el instructor: " << endl
+		<< instructor->toString() << endl;
 	calcularIMC();
 	s << "La clasificación del IMC del cliente es: " << mostrarClasificacionIMC() << endl;
 	if (mostrarClasificacionIMC() == "Obesidad leve" || mostrarClasificacionIMC() == "Obesidad Media" || mostrarClasificacionIMC() == "Obesidad Mórbida") {
 		s << "Por su nivel de IMC, el cliente se considera de alto riesgo";
 	}
 	s << "El porcentaje de grasa corporal del cliente es: " << calcularGrasaCorporal() << endl
-		<< "La cantidad adecuada de proteína que debe consumir el cliente es: " << consumoAdecuadoProteina(ejercicioAnteriorAlGimnasio) << endl
+		<< "La cantidad adecuada de proteína que debe consumir el cliente es: " << consumoAdecuadoProteina(true) << endl
 		<< "La cantidad adecuada de vasos de agua de 250 ml que debe consumir el cliente es : " << consumoAdecuadoAgua() << endl;
 	return s.str();
 }

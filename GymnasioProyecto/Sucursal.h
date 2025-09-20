@@ -25,7 +25,7 @@ private:
 
 public:
 	Sucursal(int, int, int, string, string, string, int);
-	Sucursal();
+	Sucursal(int, int);
 	virtual ~Sucursal();
 	int getCodigo();
 	string getProvincia();
@@ -42,12 +42,16 @@ public:
 	Instructor* buscarInstructor(string);
 	void eliminarInstructor(int);
 	void insertarCliente(Cliente*);
-	Cliente* buscarCliente(string);
+
 	void insertarClase(Clase*);
 	Clase* buscarClase(int);
-	
-	Cliente** listaClientesPorInstructor(Instructor*, int&);
-	Cliente** listaClientesPorSucursal(int&);
-	Instructor** listaInstructoresPorSucursal(Sucursal*, int&);
-	Instructor** listaInstructoresPorEspecialidad(Sucursal*, int&);
+
+	string listaClientesPorInstructor(int);
+	string listaClientesPorSucursal();
+	string listaInstructoresPorSucursal();
+	string listaInstructoresPorEspecialidad(string);
+
+	Cliente* buscarCliente(string);
+	Instructor* buscarInstructor(int);
+
 };

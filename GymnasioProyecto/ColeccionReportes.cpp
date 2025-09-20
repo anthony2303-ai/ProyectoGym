@@ -11,14 +11,14 @@ ColeccionReportes::ColeccionReportes() {
 	}
 }
 
-ColeccionReportes::ColeccionReportes(Reporte* reporte) {
+/*ColeccionReportes::ColeccionReportes(Reporte* reporte) {
 	can = 0;
 	reportes = new Reporte * [10];
 	reportes[0] = reporte;
 	for (int i = 1; i < 10; i++) {
 		reportes[i] = nullptr;
 	}
-}
+}*/
 
 ColeccionReportes::~ColeccionReportes() {
 	for (int i = 0; i < 10; i++) {
@@ -49,4 +49,17 @@ string ColeccionReportes::toString() const {
 		s << "El reporte número " << i + 1 << " es: " << reportes[i]->toString();
 	}
 	return s.str();
+}
+
+void ColeccionReportes::ordenarPorFecha() {
+	Reporte* reporteProv;
+	for (int i = can - 1; i > 0; i--) {
+		for (int j = 0; j < i; j++) {
+			if (reportes[j]->getFechaReporte() < reportes[j + 1]->getFechaReporte()) {
+				reporteProv = reportes[j];
+				reportes[j] = reportes[j + 1];
+				reportes[j + 1] = reporteProv;
+			}
+		}
+	}
 }

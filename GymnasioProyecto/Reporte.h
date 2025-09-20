@@ -1,30 +1,39 @@
 #pragma once
 #include <iostream>
+#include <sstream>
+#include <cstdlib>
+#include <ctime>
 #include "Instructor.h"
-#include "Cliente.h"
+
 using namespace std;
 
 class Reporte {
 private:
-	string fechaReporte;
+	float fechaReporte;
+	string nombreCliente;
+	int idCliente;
 	float alturaCliente;
 	float pesoCliente;
+	char sexoCliente;
 	int edadCliente;
 	float porcentajeMusculo;
 	float grasaViceral;
-	Cliente* cliente;
 	float medidasCintura;
 	float medidasCadera;
 	float medidasPecho;
 	float medidasMuslo;
+	Instructor* instructor;
 public:
 	Reporte();
-	Reporte(string, int, float, float, float, float, float, float, float, float, Cliente*);
+	Reporte(float, string, int, float, float, char, int, float, float, float, float, float, float, Instructor*);
 	virtual ~Reporte();
-	string getFechaReporte();
+	float getFechaReporte();
+	string getNombreCliente();
+	int getIdCliente();
 	int getEdadCliente();
 	float getAlturaCliente();
 	float getPesoCliente();
+	char getSexoCliente();
 	float getPorcentajeMusculo();
 	float getGrasaViceral();
 	float getMedidasCintura();
@@ -32,8 +41,10 @@ public:
 	float getMedidasPecho();
 	float getMedidasMuslo();
 	Instructor* getInstructor();
-	Cliente* getCliente();
-	void setFechaReporte(string);
+	void setFechaReporte(float);
+	void setNombreCliente(string);
+	void setIdCliente(int);
+	void setSexoCliente(char);
 	void setEdadCliente(int);
 	void setAlturaCliente(float);
 	void setPesoCliente(float);
@@ -44,7 +55,6 @@ public:
 	void setMedidasPecho(float);
 	void setMedidasMuslo(float);
 	void setInstructor(Instructor*);
-	void setCliente(Cliente*);
 	float calcularBaseEdadMetabolica();
 	float calcularIMC();
 	string mostrarClasificacionIMC();
