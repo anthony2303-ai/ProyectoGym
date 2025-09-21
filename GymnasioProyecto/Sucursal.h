@@ -56,5 +56,9 @@ public:
 
 	string mostrarClientesSegunIMC();
 	
+	string mostrarClasesDelaSucursal();
 
+	void matricularClientesAClase(int, string);
+
+	string listaClinetesPorClaseEspecifica(int);
 };

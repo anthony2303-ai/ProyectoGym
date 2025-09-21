@@ -46,4 +46,7 @@ public:
 	void insertarEjercicio(Ejercicio*);
 	string mostrarRutina() const;
 	string toString() const;
+	void insertarClase(Clase*);
+	string mostrarClasesMatriculadas() const;
+	bool buscarClaseMatriculada(int);
 };

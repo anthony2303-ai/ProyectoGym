@@ -208,7 +208,62 @@ bool Gimnasio::mostrarRutinaClienteEsp(string correoCliente) {
 	return false;
 }
 
+bool Gimnasio::agregarClaseASucursal(int codSucursal, Clase* clase) {
 
+	for (int i = 0; i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			sucursales[i]->insertarClase(clase);
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+
+}
+
+bool Gimnasio::mostrarClasesPorSucursal(int codSucursal) {
+
+	for (int i = 0; i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			sucursales[i]->mostrarClasesDelaSucursal();
+			return true;
+		}
+	}
+	return false;
+
+}
+
+void Gimnasio::matricularClienteAClase(int codSucursal, int codClase, string correoCliente) {
+
+	for (int i = 0; i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			sucursales[i]->matricularClientesAClase(codClase, correoCliente);
+		}
+	}
+
+}
+
+void Gimnasio::mostrarClientesPorClaseEsp(int codSucursal, int codClase) {
+
+	for (int i = 0; i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			sucursales[i]->listaClinetesPorClaseEspecifica(codClase);
+		}
+	}
+
+}
+
+bool Gimnasio::mostrarClasesMatriculadasDeUnCliente(int codSucursal, string correoCliente) {
+
+	for (int i = 0;i < canSucursales;i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			sucursales[i]->buscarCliente(correoCliente)->mostrarClasesMatriculadas();
+			return true;
+		}
+	}
+	return false;
+}
 
 
 

@@ -37,5 +37,11 @@ public:
 	bool insertarEjercicioEnRutinaCliente(int, string);
 	bool mostrarRutinaClienteEsp(string);
 
+	bool agregarClaseASucursal(int, Clase*);
+
+	bool mostrarClasesPorSucursal(int);
+	void matricularClienteAClase(int, int, string);
+	void mostrarClientesPorClaseEsp(int, int);
+	bool mostrarClasesMatriculadasDeUnCliente(int, string);
 };
 

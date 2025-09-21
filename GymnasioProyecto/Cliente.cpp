@@ -115,6 +115,7 @@ void Cliente::insertarEjercicio(Ejercicio* e) {
 		rutina[canRutina] = e;
 		canRutina++;
 	}
+	else { cout << "Error, limite de ejercicios alcanzado." << endl; }
 }
 
 string Cliente::toString() const {
@@ -140,4 +141,34 @@ string Cliente::mostrarRutina() const {
 
 Instructor* Cliente::getInstructor() const {
 	return instructor;
+}
+
+void Cliente::insertarClase(Clase* c) {
+	if (canClases < 3) {
+		clases[canClases] = c;
+		canClases++;
+	}
+	else {
+		cout << "Error, limite de clases activas alcanzado." << endl;
+	}
+}
+
+string Cliente::mostrarClasesMatriculadas() const{
+	stringstream s;
+	s<<"Las clases matriculadas del cliente: " << nombre << " cedula: " << cedula << " y el correo: " << correo << "son: " << endl;
+	for (int i = 0;i < canClases;i++) {
+		s << clases[i]->toString()<<endl;
+	}
+}
+
+bool Cliente::buscarClaseMatriculada(int codClase) {
+
+	for (int i = 0;i < canClases;i++) {
+		if (clases[i]->getCodigo() == codClase) {
+			return true;
+		}
+	}
+
+	return false;
+
 }

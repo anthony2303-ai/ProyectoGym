@@ -88,6 +88,15 @@ Instructor* Sucursal::buscarInstructor(string nombre) {
 	return nullptr;
 }
 
+Clase* Sucursal::buscarClase(int codigo) {
+	for (int i = 0; i < canClases; i++) {
+		if (clases[i]->getCodigo() == codigo) {
+			return clases[i];
+		}
+	}
+	return nullptr;
+}
+
 int Sucursal::getCodigo() {
 	return codigo;
 }
@@ -311,5 +320,57 @@ string Sucursal::mostrarClientesSegunIMC() {
 	s << "Obesidad severa:   " << obesidadSevera << endl;
 	s << "Obesidad Morbida:  " << obesidadMorbida << endl;
 	s << "____________________________________________________________________________________________" << endl;
+	return s.str();
+}
+
+string Sucursal::mostrarClasesDelaSucursal() {
+	stringstream s;
+
+	for (int i = 0;i < canClases;i++) {
+		if (clases[i]->getInstructor() == nullptr) {
+			s << "Error, la clase numero: " << clases[i]->getCodigo() << " no se puede mostrar. Ya que no posee un instructor asignado." << endl;
+		}
+		if (clases[i]->getInstructor()->buscarEspecialidad(clases[i]->getClaseEspecialidad()) == false) {
+			s << "Error, la clase numero: " << clases[i]->getCodigo() << " no se puede mostrar. Ya que la especialidad del intructor asignado " << endl;
+			s << "no coincide con la especialidad de la clase. Lo sentimos." << endl;
+		}
+		else {
+			s << "===========================Mostrando clases de esta sucursal======================================" << endl;
+			s << "Clase con codigo: " << clases[i]->getCodigo() << endl;
+			s << clases[i]->toString() << endl;
+		}
+	}
+	return s.str();
+}
+
+void Sucursal::matricularClientesAClase(int codClase, string correoCliente) {
+
+	if (buscarClase(codClase) == nullptr) {
+		cout << "Error. Clase no encontrada." << endl;
+	}
+	else if (buscarCliente(correoCliente) == nullptr) {
+		cout << "Error. Cliente no encontrado." << endl;
+	}
+	else if (buscarClase(codClase)->getCapacidadUtilizada() >= buscarClase(codClase)->getCapacidad()) {
+		cout << "Error. La clase: " << codClase << " esta llena.";
+	}
+	else {
+		buscarCliente(correoCliente)->insertarClase(buscarClase(codClase));
+		cout << "Clase matriculada con exito!!!!" << endl;
+	}
+	
+
+}
+
+string Sucursal::listaClinetesPorClaseEspecifica(int codClase) {
+
+	stringstream s;
+	s << "Mostrando todos los clientes que estan matriculados en la clase: " << codClase << endl;
+	for (int i = 0; i < cantidadClientes;i++) {
+		if (clientes[i]->buscarClaseMatriculada(codClase) == true) {
+			s << clientes[i]->toString();
+		}
+	}
+
 	return s.str();
 }

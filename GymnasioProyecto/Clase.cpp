@@ -9,20 +9,32 @@ using namespace std;
 Clase::Clase() {
 	codigo = 0;
 	capacidad = 0;
+	capacidadUtilizada = 0;
 	salon = "-";
 	instructor = nullptr;
 	horario = "-";
+	especialidadClase = "-";
 }
 
-Clase::Clase(int id,int capacidad,string room, Instructor* ins,string horario) {
+Clase::Clase(int id,int capacidad,string room,string esp, Instructor* ins,string horario) {
+	capacidadUtilizada = 0;
 	codigo = id;
 	this->capacidad = capacidad;
 	salon = room;
 	instructor = ins;
 	this->horario = horario;
+	especialidadClase = esp;
 }
 
 Clase::~Clase() {}
+
+void Clase::aumentarCapacidad() {
+	capacidadUtilizada = capacidadUtilizada + 1;
+}
+
+void Clase::setClaseEspecialidad(string esp) {
+	especialidadClase = esp;
+}
 
 void Clase::setCodigo(int id) {
 	codigo = id;
@@ -42,6 +54,10 @@ void Clase::setInstructor(Instructor* ins) {
 
 void Clase::setHorario(string horario) {
 	this->horario = horario;
+}
+
+int Clase::getCapacidadUtilizada() {
+	return capacidadUtilizada;
 }
 
 int Clase::getCodigo() {
@@ -64,11 +80,17 @@ string Clase::getHorario() {
 	return horario;
 }
 
+string Clase::getClaseEspecialidad() {
+	return especialidadClase;
+}
+
 string Clase::toString() const {
 	stringstream s;
 	s << "======Informacíon de la clase==========" << endl;
+	s << "Especialidad de la clase: " << especialidadClase << endl;
 	s << "Codigo de la clase: " << codigo << endl;
 	s << "Capacidad de la clase: " << capacidad << endl;
+	s << "Espacios disponibles: " << capacidad - capacidadUtilizada<<endl;
 	s << "Salon: " << salon << endl;
 	s << "Informacion del instructor asignado: " << instructor->toString() << endl;
 	s << "Horario de la clase: " << horario << endl;
