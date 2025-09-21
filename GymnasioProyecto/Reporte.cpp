@@ -7,7 +7,7 @@
 using namespace std;
 
 Reporte::Reporte() {
-	fechaReporte = 0.0;
+	fechaReporte = 0;
 	edadCliente = 0;
 	alturaCliente = 0.0;
 	pesoCliente = 0.0;
@@ -23,8 +23,9 @@ Reporte::Reporte() {
 	nombreCliente = "-";
 }
 
-Reporte::Reporte(float fechaReporte, string nombreC, int edadCliente, float alturaCliente, float pesoCliente, char sexo, int id, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Instructor* inst) {
+Reporte::Reporte(int fechaReporte,string fechaBonita, string nombreC, int edadCliente, float alturaCliente, float pesoCliente, char sexo, int id, float porcentajeMusculo, float grasaViceral, float medidasCintura, float medidasCadera, float medidasPecho, float medidasMuslo, Instructor* inst) {
 	this->fechaReporte = fechaReporte;
+	fechaReporteBonita = fechaBonita;
 	nombreCliente = nombreC;
 	sexoCliente = sexo;
 	idCliente = id;
@@ -42,8 +43,12 @@ Reporte::Reporte(float fechaReporte, string nombreC, int edadCliente, float altu
 
 Reporte::~Reporte(){}
 
-float Reporte::getFechaReporte() {
+int Reporte::getFechaReporte() {
 	return fechaReporte;
+}
+
+string Reporte::getFechaReporteBonita() {
+	return fechaReporteBonita;
 }
 
 string Reporte::getNombreCliente() {
@@ -98,7 +103,7 @@ Instructor* Reporte::getInstructor() {
 	return instructor;
 }
 
-void Reporte::setFechaReporte(float fechaReporte) {
+void Reporte::setFechaReporte(int fechaReporte) {
 	this->fechaReporte = fechaReporte;
 }
 
@@ -154,6 +159,10 @@ void Reporte::setInstructor(Instructor* inst) {
 	instructor = inst;
 }
 
+void Reporte::setFechaReporteBonita(string fechaBonita) {
+	fechaReporteBonita = fechaBonita;
+}
+
 float Reporte::calcularBaseEdadMetabolica() {
 	float TMB = 0;
 	if (sexoCliente == 'H') {
@@ -174,15 +183,15 @@ string Reporte::mostrarClasificacionIMC() {
 	string clasificacionIMC;
 
 	if (calcularIMC() < 16.0) {
-		clasificacionIMC = "Delgadez severa";
+		clasificacionIMC = "Delgadez-severa";
 	}
 
 	else if (calcularIMC() >= 16.01 && calcularIMC() <= 16.99) {
-		clasificacionIMC = "Delgadez moderada";
+		clasificacionIMC = "Delgadez-moderada";
 	}
 
 	else if (calcularIMC() >= 17.0 && calcularIMC() <= 18.49) {
-		clasificacionIMC = "Delgadez leve";
+		clasificacionIMC = "Delgadez-leve";
 	}
 
 	else if (calcularIMC() >= 18.5 && calcularIMC() <= 24.99) {
@@ -194,15 +203,15 @@ string Reporte::mostrarClasificacionIMC() {
 	}
 
 	else if (calcularIMC() >= 30.0 && calcularIMC() <= 34.99) {
-		clasificacionIMC = "Obesidad leve";
+		clasificacionIMC = "Obesidad-leve";
 	}
 
 	else if (calcularIMC() >= 35.0 && calcularIMC() <= 39.99) {
-		clasificacionIMC = "Obesidad media";
+		clasificacionIMC = "Obesidad-media";
 	}
 
 	else if (calcularIMC() >= 40.0) {
-		clasificacionIMC = "Obesidad mórbida";
+		clasificacionIMC = "Obesidad-morbida";
 	}
 	return clasificacionIMC;
 }
@@ -238,7 +247,7 @@ int Reporte::consumoAdecuadoAgua() {
 
 string Reporte::toString() {
 	stringstream s;
-	s << "La fecha del reporte de mediciones es: " << fechaReporte << endl
+	s << "La fecha del reporte de mediciones es: " << fechaReporteBonita << endl
 		<< "Nombre del cliente: " << nombreCliente << endl
 		<< "ID del cliente: " << idCliente << endl
 		<< "Sexo del cliente (H || M): " << sexoCliente << endl

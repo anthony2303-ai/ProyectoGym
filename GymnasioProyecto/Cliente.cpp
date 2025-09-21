@@ -110,6 +110,13 @@ void Cliente::setColeccionReportes(ColeccionReportes r) {
 	reporte = r;
 }
 
+void Cliente::insertarEjercicio(Ejercicio* e) {
+	if (canRutina < 3) {
+		rutina[canRutina] = e;
+		canRutina++;
+	}
+}
+
 string Cliente::toString() const {
 	stringstream s;
 	s << "La cédula del cliente es: " << cedula << endl
@@ -119,6 +126,15 @@ string Cliente::toString() const {
 		<< "La fecha de nacimiento del cliente es: " << fechaNacimiento << endl
 		<< "El sexo del cliente es: " << sexo << endl
 		<< "El instructor asignado del cliente es: " << instructor->toString() << endl;
+	return s.str();
+}
+
+string Cliente::mostrarRutina() const {
+	stringstream s;
+	s << "La rutina del cliente: "<<nombre<<" cedula: " << cedula << " y el correo: " << correo <<"es: "<< endl;
+	for (int i = 0; i < canRutina; i++) {
+		s << rutina[i]->toString() << endl;
+	}
 	return s.str();
 }
 

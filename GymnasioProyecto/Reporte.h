@@ -9,7 +9,8 @@ using namespace std;
 
 class Reporte {
 private:
-	float fechaReporte;
+	int fechaReporte;
+	string fechaReporteBonita;
 	string nombreCliente;
 	int idCliente;
 	float alturaCliente;
@@ -25,9 +26,10 @@ private:
 	Instructor* instructor;
 public:
 	Reporte();
-	Reporte(float, string, int, float, float, char, int, float, float, float, float, float, float, Instructor*);
+	Reporte(int, string, string, int, float, float, char, int, float, float, float, float, float, float, Instructor*);
 	virtual ~Reporte();
-	float getFechaReporte();
+	int getFechaReporte();
+	string getFechaReporteBonita();
 	string getNombreCliente();
 	int getIdCliente();
 	int getEdadCliente();
@@ -41,7 +43,8 @@ public:
 	float getMedidasPecho();
 	float getMedidasMuslo();
 	Instructor* getInstructor();
-	void setFechaReporte(float);
+	void setFechaReporteBonita(string);
+	void setFechaReporte(int);
 	void setNombreCliente(string);
 	void setIdCliente(int);
 	void setSexoCliente(char);

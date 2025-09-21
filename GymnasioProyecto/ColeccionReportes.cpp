@@ -27,6 +27,14 @@ ColeccionReportes::~ColeccionReportes() {
 	delete[] reportes;
 }
 
+string ColeccionReportes::obtenerReporte(int pos) {
+	return reportes[pos]->toString();
+}
+
+string ColeccionReportes::obtenerIMCReporte() {
+	return reportes[0]->mostrarClasificacionIMC();
+}
+
 void ColeccionReportes::insertarReporte(Reporte* reporte) {
 	if (can < 10) {
 		reportes[can] = reporte;
@@ -46,7 +54,7 @@ void ColeccionReportes::eliminarReporte(int posicion) {
 string ColeccionReportes::toString() const {
 	stringstream s;
 	for (int i = 0; i < can; i++) {
-		s << "El reporte número " << i + 1 << " es: " << reportes[i]->toString();
+		s << "El reporte número " << i << " es: " << reportes[i]->toString();
 	}
 	return s.str();
 }

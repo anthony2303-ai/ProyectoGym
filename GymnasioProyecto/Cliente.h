@@ -43,5 +43,7 @@ public:
 	void setSexo(char);
 	void setColeccionReportes(ColeccionReportes r);
 	Instructor* getInstructor() const;
+	void insertarEjercicio(Ejercicio*);
+	string mostrarRutina() const;
 	string toString() const;
 };

@@ -54,4 +54,7 @@ public:
 	Cliente* buscarCliente(string);
 	Instructor* buscarInstructor(int);
 
+	string mostrarClientesSegunIMC();
+	
+
 };

@@ -222,3 +222,94 @@ Instructor* Sucursal::buscarInstructor(int ced) {
 	}
 	return nullptr;
 }
+
+string Sucursal::mostrarClientesSegunIMC() {
+	stringstream s;
+	int delgadezSevera = 0;
+	int delgadezModerada = 0;
+	int delgadezLeve = 0;
+	int normal = 0;
+	int PreObesidad = 0;
+	int ObesidadLeve = 0;
+	int ObesidadModerada = 0;
+	int obesidadSevera = 0;
+	int obesidadMorbida = 0;
+	
+	s << "======================Clientes con delgadez severa: ===========================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-severa") {
+			s << clientes[i]->toString();
+			delgadezSevera++;
+		}
+	}
+
+	s << "======================Clientes con delgadez moderada: =========================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-moderada") {
+			s << clientes[i]->toString();
+			delgadezModerada++;
+		}
+	}
+
+	s << "======================Clientes con delgadez leve: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-leve") {
+			s << clientes[i]->toString();
+			delgadezLeve++;
+		}
+	}
+
+	s << "======================Clientes con un IMC normal: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Normal") {
+			s << clientes[i]->toString();
+			normal++;
+		}
+	}
+
+	s << "======================Clientes con Pre-Obesidad: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Pre-obesidad") {
+			s << clientes[i]->toString();
+			PreObesidad++;
+		}
+	}
+
+	s << "======================Clientes con obecidad leve: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-leve") {
+			s << clientes[i]->toString();
+			ObesidadLeve++;
+		}
+	}
+
+	s << "======================Clientes con obecidad moderada: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-media") {
+			s << clientes[i]->toString();
+			ObesidadModerada++;
+		}
+	}
+
+	s << "======================Clientes con obecidad Morbida: =============================" << endl;
+	for (int i = 0;i < cantidadClientes;i++) {
+		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-morbida") {
+			s << clientes[i]->toString();
+			obesidadMorbida++;
+		}
+	}
+
+	s << "==========================================================================================" << endl;
+	s << "__________________________Cantidad de clientes segun calificacion de IMC____________________" << endl;
+	s << "Delgadez severa:   " << delgadezSevera << endl;
+	s << "Delgadez moderada: " << delgadezModerada << endl;
+	s << "Delgadez leve:     " << delgadezLeve << endl;
+	s << "IMC normal:        " << normal << endl;
+	s << "Pre-Obesidad:      " << PreObesidad << endl;
+	s << "Obesidad leve:     " << ObesidadLeve << endl;
+	s << "Obesidad moderada: " << ObesidadModerada << endl;
+	s << "Obesidad severa:   " << obesidadSevera << endl;
+	s << "Obesidad Morbida:  " << obesidadMorbida << endl;
+	s << "____________________________________________________________________________________________" << endl;
+	return s.str();
+}

@@ -11,6 +11,8 @@ public:
 	ColeccionReportes();
 	//ColeccionReportes(Reporte*);
 	virtual ~ColeccionReportes();
+	string obtenerReporte(int);
+	string obtenerIMCReporte();
 	void insertarReporte(Reporte*);
 	void eliminarReporte(int);
 	string toString() const;

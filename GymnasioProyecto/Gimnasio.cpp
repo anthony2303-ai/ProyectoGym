@@ -87,16 +87,15 @@ bool Gimnasio::mostrarClientesPorSucursal(int codigo) {
 	return false;
 }
 
-void Gimnasio::mostrarClienteEspecifico(string correoCliente) {
+bool Gimnasio::mostrarClienteEspecifico(string correoCliente) {
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
 			cout << "El cliente: " << sucursales[i]->buscarCliente(correoCliente)->getNombre()<< " pertenece a la sucursal: " << sucursales[i]->getCodigo() << endl;
 			sucursales[i]->buscarCliente(correoCliente)->toString();
-		}
-		else {
-			cout << "Cliente no encontrado en la sucursal: "<<sucursales[i]->getCodigo() << endl;
+			return true;
 		}
 	}
+	return false;
 }
 
 void Gimnasio::mostrarClientesPorInstructor(int codInstructor) {
@@ -121,14 +120,14 @@ void Gimnasio::mostrarInstructoresPorEspecialidad(string esp) {
 	}
 }
 
-void Gimnasio::ingresarReporteClienteEspecifico(string correoCliente, int idInstructor, Reporte* r) {
+bool Gimnasio::ingresarReporteClienteEspecifico(string correoCliente, int idInstructor, Reporte* r) {
 	for (int i = 0; i < canSucursales; i++) {
-		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr) && (sucursales[i]->buscarInstructor(idInstructor) == nullptr)) {
+		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr) && !(sucursales[i]->buscarInstructor(idInstructor) == nullptr)) {
 			sucursales[i]->buscarCliente(correoCliente)->getColeccionReportes().insertarReporte(r);
-		}else {
-			cout << "Cliente no encontrado en la sucursal: " << sucursales[i]->getCodigo() << endl;
+			return true;
 		}
 	}
+	return false;
 }
 
 void Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
@@ -149,7 +148,67 @@ void Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
 		sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().toString();
 	}
 
+	int opcion;
+
+	cout << "Seleccione el reporte que desea ver: ";
+	cin >> opcion;
+
+	if (opcion >= 0 && opcion <= 10) {
+		sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcion);
+	}
+	else {
+		cout << "Error el sistema no almacena mas de 10 reporte, intentelo mas tarde." << endl;
+	}
+
 }
+
+bool Gimnasio::mostrarIMCdeClientesPorSucursalEsp(int codigoSucursal) {
+	int posSucursal=0;
+	bool encontrada = false;
+	for (int i = 0;i < canSucursales && encontrada == false;i++) {
+		if (sucursales[i]->getCodigo() == codigoSucursal) {
+			posSucursal = i;
+			encontrada = true;
+		}
+	}
+	if (encontrada = true) {
+		sucursales[posSucursal]->mostrarClientesSegunIMC();
+		return true;
+	}
+	else { return false; }
+}
+
+string Gimnasio::mostrarbateriaDeEjercicos() {
+	stringstream s;
+
+	for (int i = 0; i < canEjercicios;i++) {
+		s << i << ". " << ejercicios[i]->toString();
+	}
+	return s.str();
+}
+
+bool Gimnasio::insertarEjercicioEnRutinaCliente(int opc, string correoCliente) {
+	
+	for (int i = 0; i < canSucursales; i++) {
+		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
+			sucursales[i]->buscarCliente(correoCliente)->insertarEjercicio(ejercicios[opc]);
+			return true;
+		}
+	}
+	return false;
+}
+
+bool Gimnasio::mostrarRutinaClienteEsp(string correoCliente) {
+	for (int i = 0; i < canSucursales; i++) {
+		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
+			sucursales[i]->buscarCliente(correoCliente)->mostrarRutina();
+			return true;
+		}
+	}
+	return false;
+}
+
+
 
 
 
