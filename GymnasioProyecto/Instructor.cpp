@@ -5,12 +5,12 @@
 #include "Sucursal.h"
 using namespace std;
 
-Instructor::Instructor(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, int cantidadEspecialidades, string especialidad1) {
+Instructor::Instructor(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, string especialidad1) {
 	this->cedula = cedula;
 	this->nombre = nombre;
 	this->telefono = telefono;
 	this->correo = correo;
-	cantidadEspecialidades = 0;
+	this->cantidadEspecialidades = 0;
 	this->fechaNacimiento = fechaNacimiento;
 	if (cantidadEspecialidades > 0) {
 		especialidades[0] = especialidad1;

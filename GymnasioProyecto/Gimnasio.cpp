@@ -59,10 +59,8 @@ bool Gimnasio::agregarInstructorASucursal(int codigo, Instructor* instructor) {
 			sucursales[i]->insertarInstructor(instructor);
 			return true;
 		}
-		else {
-			return false;
-		}
 	}
+	return false;
 }
 
 bool Gimnasio::agregarClienteASucursales(int codigo, Cliente* cliente) {
@@ -70,54 +68,99 @@ bool Gimnasio::agregarClienteASucursales(int codigo, Cliente* cliente) {
 		if (sucursales[i]->getCodigo() == codigo) {
 			sucursales[i]->insertarCliente(cliente);
 			return true;
-		}
-		else {
-			return false;
-		}
+		}	
 	}
+	return false;
 }
 
-bool Gimnasio::mostrarClientesPorSucursal(int codigo) {
+bool Gimnasio::agregarEspecialidadNuevaaInstructor(int codInstructor, string especialidad) {
+
+	for (int i = 0; i < canSucursales; i++) {
+		if (!(sucursales[i]->buscarInstructor(codInstructor) == nullptr)) {
+			sucursales[i]->buscarInstructor(codInstructor)->ingresarEspecialidad(especialidad);
+			return true;
+		}
+	}
+	return false;
+}
+
+string Gimnasio::mostrarTodasSucursales() {
+	stringstream s;
+	for (int i = 0;i < canSucursales;i++) {
+		s<<sucursales[i]->toString();
+		s << endl;
+	}
+	return s.str();
+}
+
+string Gimnasio::mostrarClientesPorSucursal(int codigo) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (sucursales[i]->getCodigo() == codigo) {
-			sucursales[i]->listaClientesPorSucursal();
-			return true;
- 		}
+			s<<sucursales[i]->listaClientesPorSucursal();
+			s << endl;
+			encontrada = true;
+		}
 	}
-	return false;
+	if (encontrada = true) {
+		return s.str();
+	}
+	
+	return "";
+	
 }
 
-bool Gimnasio::mostrarClienteEspecifico(string correoCliente) {
+string Gimnasio::mostrarClienteEspecifico(string correoCliente) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
-			cout << "El cliente: " << sucursales[i]->buscarCliente(correoCliente)->getNombre()<< " pertenece a la sucursal: " << sucursales[i]->getCodigo() << endl;
-			sucursales[i]->buscarCliente(correoCliente)->toString();
-			return true;
+			s << "El cliente: " << sucursales[i]->buscarCliente(correoCliente)->getNombre()<< " pertenece a la sucursal: " << sucursales[i]->getCodigo() << endl;
+			s<<sucursales[i]->buscarCliente(correoCliente)->toString();
+			encontrada = true;
 		}
 	}
-	return false;
-}
-
-void Gimnasio::mostrarClientesPorInstructor(int codInstructor) {
-	for (int i = 0; i < canSucursales;i++) {
-		sucursales[i]->listaClientesPorInstructor(codInstructor);
+	if (encontrada = true) {
+		return s.str();
 	}
+
+	return "";
+	
 }
 
-bool Gimnasio::mostrarInstructoresPorSucursal(int idSucursal) {
+string Gimnasio::mostrarClientesPorInstructor(int codInstructor) {
+	stringstream s;
+	for (int i = 0; i < canSucursales;i++) {
+		s<<sucursales[i]->listaClientesPorInstructor(codInstructor);
+		s << endl;
+	}
+	return s.str();
+}
+
+string Gimnasio::mostrarInstructoresPorSucursal(int idSucursal) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (sucursales[i]->getCodigo() == idSucursal) {
-			sucursales[i]->listaInstructoresPorSucursal();
-			return true;
+			s<<sucursales[i]->listaInstructoresPorSucursal();
+			encontrada = true;
 		}
 	}
-	return false;
+	if (encontrada = true) {
+		return s.str();
+	}
+	
+	return "";
+	
 }
 
-void Gimnasio::mostrarInstructoresPorEspecialidad(string esp) {
+string Gimnasio::mostrarInstructoresPorEspecialidad(string esp) {
+	stringstream s;
 	for(int i = 0; i < canSucursales; i++) {
-		sucursales[i]->listaInstructoresPorEspecialidad(esp);
+		s<<sucursales[i]->listaInstructoresPorEspecialidad(esp);
 	}
+	return s.str();
 }
 
 bool Gimnasio::ingresarReporteClienteEspecifico(string correoCliente, int idInstructor, Reporte* r) {
@@ -130,39 +173,41 @@ bool Gimnasio::ingresarReporteClienteEspecifico(string correoCliente, int idInst
 	return false;
 }
 
-void Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
+string Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
+	stringstream s;
 	bool clientEncontrado = false;
-	int sucursalDelCliente;
+	int sucursalDelCliente = 0;
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
 			sucursales[i]->buscarCliente(correoCliente)->getColeccionReportes().ordenarPorFecha();
 			clientEncontrado = true;
 			sucursalDelCliente = i;
 		}
-		else {
-			cout << "Cliente no encontrado en la sucursal: " << sucursales[i]->getCodigo() << endl;
-		}
+
 	}
 
 	if (clientEncontrado == true) {
-		sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().toString();
+		s << sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().toString();
+		s << "La posicion de la sucursal es: " << sucursalDelCliente << ", por favor ingreselo de nuevo en la siguiente parte." << endl;
+		return s.str();
 	}
-
-	int opcion;
-
-	cout << "Seleccione el reporte que desea ver: ";
-	cin >> opcion;
-
-	if (opcion >= 0 && opcion <= 10) {
-		sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcion);
-	}
-	else {
-		cout << "Error el sistema no almacena mas de 10 reporte, intentelo mas tarde." << endl;
-	}
-
+	return "";
 }
 
-bool Gimnasio::mostrarIMCdeClientesPorSucursalEsp(int codigoSucursal) {
+	///////////////////////////////////////////////////////////
+	string Gimnasio::mostrarReporteEsp(int opcReporte ,int posSucursal, string correoCliente) {
+		stringstream s;
+		if (opcReporte >= 0 && opcReporte <= 10) {
+			s << sucursales[posSucursal]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcReporte) << endl;
+		}
+		else {
+			s<<"Error el sistema no almacena mas de 10 reportes, intentelo mas tarde." << endl;
+		}
+		return s.str();
+	}
+
+
+string Gimnasio::mostrarIMCdeClientesPorSucursalEsp(int codigoSucursal) {
 	int posSucursal=0;
 	bool encontrada = false;
 	for (int i = 0;i < canSucursales && encontrada == false;i++) {
@@ -172,10 +217,9 @@ bool Gimnasio::mostrarIMCdeClientesPorSucursalEsp(int codigoSucursal) {
 		}
 	}
 	if (encontrada = true) {
-		sucursales[posSucursal]->mostrarClientesSegunIMC();
-		return true;
+		return sucursales[posSucursal]->mostrarClientesSegunIMC();
 	}
-	else { return false; }
+	return "";
 }
 
 string Gimnasio::mostrarbateriaDeEjercicos() {
@@ -198,14 +242,22 @@ bool Gimnasio::insertarEjercicioEnRutinaCliente(int opc, string correoCliente) {
 	return false;
 }
 
-bool Gimnasio::mostrarRutinaClienteEsp(string correoCliente) {
+string Gimnasio::mostrarRutinaClienteEsp(string correoCliente) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
-			sucursales[i]->buscarCliente(correoCliente)->mostrarRutina();
-			return true;
+			s<<sucursales[i]->buscarCliente(correoCliente)->mostrarRutina();
+			encontrada = true;
 		}
 	}
-	return false;
+	if (encontrada = true) {
+		return s.str();
+	}
+	
+	return "";
+
+
 }
 
 bool Gimnasio::agregarClaseASucursal(int codSucursal, Clase* clase) {
@@ -215,23 +267,27 @@ bool Gimnasio::agregarClaseASucursal(int codSucursal, Clase* clase) {
 			sucursales[i]->insertarClase(clase);
 			return true;
 		}
-		else {
-			return false;
-		}
+		
+		return false;
+		
 	}
 
 }
 
-bool Gimnasio::mostrarClasesPorSucursal(int codSucursal) {
-
+string Gimnasio::mostrarClasesPorSucursal(int codSucursal) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (sucursales[i]->getCodigo() == codSucursal) {
-			sucursales[i]->mostrarClasesDelaSucursal();
-			return true;
+			s<<sucursales[i]->mostrarClasesDelaSucursal();
+			encontrada = true;
 		}
 	}
-	return false;
-
+	if (encontrada = true) {
+		return s.str();
+	}
+	return "";
+	
 }
 
 void Gimnasio::matricularClienteAClase(int codSucursal, int codClase, string correoCliente) {
@@ -244,26 +300,55 @@ void Gimnasio::matricularClienteAClase(int codSucursal, int codClase, string cor
 
 }
 
-void Gimnasio::mostrarClientesPorClaseEsp(int codSucursal, int codClase) {
-
+string Gimnasio::mostrarClientesPorClaseEsp(int codSucursal, int codClase) {
+	stringstream s;
+	bool encontrada = false;
 	for (int i = 0; i < canSucursales; i++) {
 		if (sucursales[i]->getCodigo() == codSucursal) {
-			sucursales[i]->listaClinetesPorClaseEspecifica(codClase);
+			s<<sucursales[i]->listaClinetesPorClaseEspecifica(codClase);
+			encontrada = true;
 		}
 	}
-
+	if (encontrada = true) {
+		return s.str();
+	}
+	return "";	
 }
 
-bool Gimnasio::mostrarClasesMatriculadasDeUnCliente(int codSucursal, string correoCliente) {
+string Gimnasio::mostrarClasesMatriculadasDeUnCliente(int codSucursal, string correoCliente) {
+	stringstream s;
+	bool encontrada = false;
+	for (int i = 0;i < canSucursales;i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			s<<sucursales[i]->buscarCliente(correoCliente)->mostrarClasesMatriculadas();
+			encontrada = true;
+		}
+	}
+	if (encontrada = true) {
+		return s.str();
+	}
+	return "";
+}
+
+Instructor* Gimnasio::encontrarInstructor(int codSucursal, int codInstructor) {
+	for (int i = 0; i < canSucursales; i++) {
+		if (sucursales[i]->getCodigo() == codSucursal) {
+			return sucursales[i]->buscarInstructor(codInstructor);
+		}
+	}
+	return nullptr;
+}
+
+bool Gimnasio::asignarInstructorAClienteEsp(int codSucursal, Instructor* ins, string CorreoCliente) {
 
 	for (int i = 0;i < canSucursales;i++) {
 		if (sucursales[i]->getCodigo() == codSucursal) {
-			sucursales[i]->buscarCliente(correoCliente)->mostrarClasesMatriculadas();
+			sucursales[i]->buscarCliente(CorreoCliente)->setIntructor(ins);
 			return true;
 		}
 	}
+
 	return false;
+
 }
-
-
 

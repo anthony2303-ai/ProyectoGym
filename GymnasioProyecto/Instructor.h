@@ -15,7 +15,7 @@ private:
 	string especialidades[8];
 	int cantidadEspecialidades;
 public:
-	Instructor(int, string, int, string, string, int, string);
+	Instructor(int, string, int, string, string, string);
 	Instructor();
 	virtual ~Instructor();
 	int getCedula();
@@ -33,7 +33,7 @@ public:
 	//void buscarNombreEspecialidad(string);
 	bool buscarEspecialidad(string);
 	void ingresarEspecialidad(string);
-	void eliminarEspecialidad(string);
-	string listarEspecialidades();	
+	//void eliminarEspecialidad(string);
+	//string listarEspecialidades();	
 	
 };

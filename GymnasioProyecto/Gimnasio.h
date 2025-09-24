@@ -20,28 +20,35 @@ public:
 
 	bool agregarInstructorASucursal(int,Instructor*);
 	bool agregarClienteASucursales(int, Cliente*);
+	bool agregarEspecialidadNuevaaInstructor(int, string);
 
-	bool mostrarClientesPorSucursal(int);
-	bool mostrarClienteEspecifico(string);
-	void mostrarClientesPorInstructor(int);
+	string mostrarTodasSucursales();
+	string mostrarClientesPorSucursal(int);
+	string mostrarClienteEspecifico(string);
+	string mostrarClientesPorInstructor(int);
 
-	bool mostrarInstructoresPorSucursal(int);
-	void mostrarInstructoresPorEspecialidad(string);
+	string mostrarInstructoresPorSucursal(int);
+	string mostrarInstructoresPorEspecialidad(string);
 
 	bool ingresarReporteClienteEspecifico(string, int, Reporte*);
-	void mostrarHistrorialReportesOrdenado(string);
+	string mostrarHistrorialReportesOrdenado(string);
+	string mostrarReporteEsp(int, int, string);
 
-	bool mostrarIMCdeClientesPorSucursalEsp(int);
+	string mostrarIMCdeClientesPorSucursalEsp(int);
 
 	string mostrarbateriaDeEjercicos();
 	bool insertarEjercicioEnRutinaCliente(int, string);
-	bool mostrarRutinaClienteEsp(string);
+	string mostrarRutinaClienteEsp(string);
 
 	bool agregarClaseASucursal(int, Clase*);
 
-	bool mostrarClasesPorSucursal(int);
+	string mostrarClasesPorSucursal(int);
 	void matricularClienteAClase(int, int, string);
-	void mostrarClientesPorClaseEsp(int, int);
-	bool mostrarClasesMatriculadasDeUnCliente(int, string);
+	string mostrarClientesPorClaseEsp(int, int);
+	string mostrarClasesMatriculadasDeUnCliente(int, string);
+
+	Instructor* encontrarInstructor(int,int);
+	bool asignarInstructorAClienteEsp(int, Instructor*, string);
+
 };
 

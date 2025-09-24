@@ -6,7 +6,7 @@
 #include "Cliente.h"
 using namespace std;
 
-Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, string fechaInscripcion, Instructor* instructorAsignado, ColeccionReportes reporte) {
+Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string fechaNacimiento, char sexo, string fechaInscripcion, Instructor* instructorAsignado) {
 	this->fechaInscripcion = fechaInscripcion;
 	this->cedula = cedula;
 	this->nombre = nombre;
@@ -15,7 +15,7 @@ Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string 
 	this->fechaNacimiento = fechaNacimiento;
 	this->sexo = sexo;
 	instructor = instructorAsignado;
-	reporte = reporte;
+	reporte = ColeccionReportes();
 	canClases = 0;
 	canRutina = 0;
 	clases = new Clase * [3];
@@ -110,6 +110,10 @@ void Cliente::setColeccionReportes(ColeccionReportes r) {
 	reporte = r;
 }
 
+void Cliente::setIntructor(Instructor* ins) {
+	instructor = ins;
+}
+
 void Cliente::insertarEjercicio(Ejercicio* e) {
 	if (canRutina < 3) {
 		rutina[canRutina] = e;
@@ -159,6 +163,7 @@ string Cliente::mostrarClasesMatriculadas() const{
 	for (int i = 0;i < canClases;i++) {
 		s << clases[i]->toString()<<endl;
 	}
+	return s.str();
 }
 
 bool Cliente::buscarClaseMatriculada(int codClase) {

@@ -133,17 +133,18 @@ void Sucursal::setTelefono(int tel) {
 	telefono = tel;
 }
 
-void Sucursal::eliminarInstructor(int cedula) {
-	for (int i = 0; i < cantidadInstructores; i++) {
-		if (instructores[i]->getCedula() == cedula) {
-			delete instructores[i];
+string Sucursal::toString() {
+	stringstream s;
 
-			for (int j = i; j < cantidadInstructores; j++) {
-				instructores[i] = instructores[i + 1];
-				cantidadInstructores--;
-			}
-		}
-	}
+	s << "================Informacion de la sucursal======================" << endl;
+	s << "Capacidad de clientes de la sucursal: " << tamanoClientes << endl;
+	s << "Capacidad de intructores de la sucursal: " << tamanoInstructores << endl;
+	s << "Codigo de la sucursal: " << codigo << endl;
+	s << "Provincia: " << provincia << endl;
+	s << "Canton: " << canton << endl;
+	s << "Correo de la sucursal: " << correo << endl;
+	s << "Telefono de la sucursal: " << telefono << endl;
+	return s.str();
 }
 
 void Sucursal::insertarCliente(Cliente* cliente) {
@@ -168,7 +169,7 @@ string Sucursal::listaClientesPorInstructor(int cod) {
 
 	for (int i = 0; i < cantidadClientes;i++) {
 		if (clientes[i]->getInstructor()->getCedula() == cod) {
-			s << "Los clientes asociados al instructor con la cedula: " << cod << " son:" << endl;
+			s << "Los clientes asociados al instructor con la identificacion: " << cod << " son:" << endl;
 			s << clientes[i]->toString() << endl;
 		}
 	}

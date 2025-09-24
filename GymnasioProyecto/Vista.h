@@ -12,5 +12,10 @@ public:
 	string menuDeInformes();
 	string menuDeReporte();
 	string menuDeRutinas();
+	string menuDeClases();
+
+	string procesoHecho();
+	string procesoError();
+	string tablaEspecialidades();
 };
 

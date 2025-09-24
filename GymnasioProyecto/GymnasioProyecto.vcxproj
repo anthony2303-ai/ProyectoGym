@@ -22,6 +22,7 @@
     <ClInclude Include="Clase.h" />
     <ClInclude Include="Cliente.h" />
     <ClInclude Include="ColeccionReportes.h" />
+    <ClInclude Include="Controlador.h" />
     <ClInclude Include="Ejercicio.h" />
     <ClInclude Include="Gimnasio.h" />
     <ClInclude Include="Instructor.h" />
@@ -33,6 +34,7 @@
     <ClCompile Include="Clase.cpp" />
     <ClCompile Include="Cliente.cpp" />
     <ClCompile Include="ColeccionReportes.cpp" />
+    <ClCompile Include="Controlador.cpp" />
     <ClCompile Include="Ejercicio.cpp" />
     <ClCompile Include="Gimnasio.cpp" />
     <ClCompile Include="Instructor.cpp" />

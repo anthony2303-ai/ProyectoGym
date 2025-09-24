@@ -37,10 +37,10 @@ public:
 	void setCanton(string);
 	void setCorreo(string);
 	void setTelefono(int);
-	string toString() const;
+	string toString();
 	void insertarInstructor(Instructor*);
 	Instructor* buscarInstructor(string);
-	void eliminarInstructor(int);
+	
 	void insertarCliente(Cliente*);
 
 	void insertarClase(Clase*);

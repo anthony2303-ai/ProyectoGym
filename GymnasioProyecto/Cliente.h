@@ -25,7 +25,7 @@ private:
 	Clase** clases;
 	int canClases;
 public:
-	Cliente(int, string, int, string, string, char, string, Instructor* ,ColeccionReportes);
+	Cliente(int, string, int, string, string, char, string, Instructor*);
 	Cliente();
 	virtual ~Cliente();
 	int getCedula();
@@ -42,6 +42,7 @@ public:
 	void setFechaNacimiento(string);
 	void setSexo(char);
 	void setColeccionReportes(ColeccionReportes r);
+	void setIntructor(Instructor*);
 	Instructor* getInstructor() const;
 	void insertarEjercicio(Ejercicio*);
 	string mostrarRutina() const;
@@ -49,4 +50,5 @@ public:
 	void insertarClase(Clase*);
 	string mostrarClasesMatriculadas() const;
 	bool buscarClaseMatriculada(int);
+
 };
