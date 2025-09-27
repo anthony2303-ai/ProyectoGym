@@ -37,7 +37,7 @@ public:
 	string mostrarIMCdeClientesPorSucursalEsp(int);
 
 	string mostrarbateriaDeEjercicos();
-	bool insertarEjercicioEnRutinaCliente(int, string);
+	bool insertarEjercicioEnRutinaCliente(Ejercicio*, string);
 	string mostrarRutinaClienteEsp(string);
 
 	bool agregarClaseASucursal(int, Clase*);
@@ -49,6 +49,7 @@ public:
 
 	Instructor* encontrarInstructor(int,int);
 	bool asignarInstructorAClienteEsp(int, Instructor*, string);
+	Ejercicio* cogerEjercicio(int);
 
 };
 

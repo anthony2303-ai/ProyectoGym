@@ -63,7 +63,7 @@ public:
 	string mostrarClasificacionIMC();
 	float calcularGrasaCorporal();
 	float consumoAdecuadoProteina(bool);
-	int consumoAdecuadoAgua();
+	float consumoAdecuadoAgua();
 	string toString(bool);
 	string miniToString();
 

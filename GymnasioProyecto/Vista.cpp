@@ -124,5 +124,5 @@ string Vista::tablaEspecialidades() {
 	s << "Yoga" << endl;
 	s << "Zumba" << endl;
 	s << "############################################################################" << endl;
-
+	return s.str();
 }

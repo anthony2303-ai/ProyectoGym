@@ -7,7 +7,7 @@ using namespace std;
 void Controlador::menuSupremo() {
 	int opc;
 	bool seguir = true;
-	Instructor* ins;
+	Instructor* ins = new Instructor;
 	
 	Sucursal* s1 = new Sucursal(20, 20, 1001, "San-Jose", "Coronado", "powerlabCoronado@gmail.com", 23030001);
 	Sucursal* s2 = new Sucursal(10, 10, 1002, "Heredia", "San-Pablo", "powerlabSanPablo@gmail.com", 23030002);
@@ -53,6 +53,18 @@ void Controlador::menuSupremo() {
 	gym.agregarInstructorASucursal(1002, I2);
 	gym.agregarInstructorASucursal(1002, I4);
 	gym.agregarInstructorASucursal(1002, I5);
+
+	Ejercicio* E1 = new Ejercicio("Lagartijas", "Pecho-triceps");
+	Ejercicio* E2 = new Ejercicio("Sentadillas", "Piernas-Espalda");
+	Ejercicio* E3 = new Ejercicio("Curl-de-biceps", "Biceps");
+	Ejercicio* E4 = new Ejercicio("Press-de-banca", "Pecho-triceps");
+	Ejercicio* E5 = new Ejercicio("Remo", "Piernas-Espalda");
+
+	gym.agregarEjercicio(E1);
+	gym.agregarEjercicio(E2);
+	gym.agregarEjercicio(E3);
+	gym.agregarEjercicio(E4);
+	gym.agregarEjercicio(E5);
 
 	Cliente* C1 = new Cliente(3001, "Valeria", 25601001, "correo1", "23/4/2005", 'F', "7/8/2025", I1);
 	Cliente* C2 = new Cliente(3002, "Fabian", 25601002, "correo2", "12/12/2000", 'M', "30/4/2025", I3);
@@ -466,12 +478,15 @@ void Controlador::menuSupremo() {
 			else if (opc == 2) {
 				int opcionEjercicio;
 				string correoCliente;
+				Ejercicio* e = new Ejercicio;
 				cout << "Ingrese el correo del cliente al que le quiere asignar el ejercicio: " << endl;
 				cin >> correoCliente;
 				cout << gym.mostrarbateriaDeEjercicos()<<endl;
 				cout << "Por favor indique el numero del ejercicio que le quiere asignar al cliente: " << endl;
 				cin >> opcionEjercicio;
-				if (gym.insertarEjercicioEnRutinaCliente(opcionEjercicio, correoCliente) == true) {
+				e->setNombre(gym.cogerEjercicio(opcionEjercicio)->getNombre());
+				e->setTipo(gym.cogerEjercicio(opcionEjercicio)->getTipo());
+				if (gym.insertarEjercicioEnRutinaCliente(e, correoCliente) == true) {
 					cout << vista.procesoHecho() << endl;
 					system("pause");
 				}

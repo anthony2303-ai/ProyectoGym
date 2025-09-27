@@ -83,7 +83,7 @@ char Cliente::getSexo() {
 }
 
 void Cliente::setCedula(int cedula) {
-	this->cedula;
+	this->cedula=cedula;
 }
 
 void Cliente::setNombre(string nombre) {
@@ -124,7 +124,7 @@ void Cliente::insertarEjercicio(Ejercicio* e) {
 
 string Cliente::toString() const {
 	stringstream s;
-	s << "La cédula del cliente es: " << cedula << endl
+	s << "La cedula del cliente es: " << cedula << endl
 		<< "El nombre del cliente es: " << nombre << endl
 		<< "El telefono del cliente es: " << telefono << endl
 		<< "El correo del cliente es: " << correo << endl

@@ -240,7 +240,7 @@ float Reporte::consumoAdecuadoProteina(bool ejercicioAnteriorAlGimnasio) {
 	return consumoProteina;
 }
 
-int Reporte::consumoAdecuadoAgua() {
+float Reporte::consumoAdecuadoAgua() {
 	float cantidadVasosAgua = (pesoCliente / 7);
 	return cantidadVasosAgua;
 }

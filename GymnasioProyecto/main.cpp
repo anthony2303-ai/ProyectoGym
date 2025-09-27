@@ -12,7 +12,5 @@ int main() {
 	Controlador c;
 	c.menuSupremo();
 
-	
-
 	return 0;
 }

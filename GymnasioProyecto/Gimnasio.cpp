@@ -231,11 +231,11 @@ string Gimnasio::mostrarbateriaDeEjercicos() {
 	return s.str();
 }
 
-bool Gimnasio::insertarEjercicioEnRutinaCliente(int opc, string correoCliente) {
+bool Gimnasio::insertarEjercicioEnRutinaCliente(Ejercicio* e, string correoCliente) {
 	
 	for (int i = 0; i < canSucursales; i++) {
-		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
-			sucursales[i]->buscarCliente(correoCliente)->insertarEjercicio(ejercicios[opc]);
+		if (sucursales[i]->buscarCliente(correoCliente)->getCorreo() == correoCliente) {
+			sucursales[i]->buscarCliente(correoCliente)->insertarEjercicio(e);
 			return true;
 		}
 	}
@@ -352,3 +352,7 @@ bool Gimnasio::asignarInstructorAClienteEsp(int codSucursal, Instructor* ins, st
 
 }
 
+Ejercicio* Gimnasio::cogerEjercicio(int opc) {
+
+	return ejercicios[opc];
+}
