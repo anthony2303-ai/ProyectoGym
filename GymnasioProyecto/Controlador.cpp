@@ -7,6 +7,7 @@ using namespace std;
 void Controlador::menuSupremo() {
 	int opc;
 	bool seguir = true;
+	Instructor* ins;
 	
 	Sucursal* s1 = new Sucursal(20, 20, 1001, "San-Jose", "Coronado", "powerlabCoronado@gmail.com", 23030001);
 	Sucursal* s2 = new Sucursal(10, 10, 1002, "Heredia", "San-Pablo", "powerlabSanPablo@gmail.com", 23030002);
@@ -224,7 +225,7 @@ void Controlador::menuSupremo() {
 				}
 			}
 			else if(opc == 5){
-				Instructor* ins;
+				
 				string CorreC;
 				int idInst;
 				int idSucursal;
@@ -322,8 +323,325 @@ void Controlador::menuSupremo() {
 			cout << vista.menuDeReporte() << endl;
 			cin >> opc;
 			if (opc == 1) {
-
+				Reporte* RN = new Reporte;
+				int idSucursal;
+				int idInstructor;
+				string correoClient;
+				cout << "Primero ingrese el id de la sucursal a la que pertenece el instructor que va a hacer el reporte: " << endl;
+				cin >> idSucursal;
+				cout << gym.mostrarInstructoresPorSucursal(idSucursal) << endl;
+				cout << "Ahora ingrese el id de algun instructor de los que estan aqui arriba: ";
+				cin >> idInstructor;
+				ins = gym.encontrarInstructor(idSucursal, idInstructor);
+				cout << "Ahora ingrese el correo del cliente al que se le va hacer el reporte para mostrar la info y que sean iguales:" << endl;
+				cin >> correoClient;
+				cout << gym.mostrarClienteEspecifico(correoClient);
+				int fechaReporteFea;
+				string fechaReporteBonita;
+				string nombreCliente;
+				int edadCliente;
+				float alturaCliente;
+				float pesoCliente;
+				char sexoCliente;
+				int idCliente;
+				float porcentajeMusculo, grasaViceral, cintura, cadera, pecho, muslo;
+				cout << "Basado en la info de arriba escriba el id, nombre y sexo de forma IDENTICA!!!" << endl;
+				cout << "ID: ";
+				cin >> idCliente;
+				cout << endl << "Nombre: ";
+				cin >> nombreCliente;
+				cout << endl << "Sexo F|M : ";
+				cin >> sexoCliente;
+				cout << endl << "Ingrese la fecha en la que se escribio este reporte de esta forma: ANNIOMESDIA" << endl;
+				cout << "Ejemplo 2025924 (24/9/2025)" << endl;
+				cin >> fechaReporteFea;
+				cout << "Ahora vuelva a escribir la fecha pero de forma normal: " << endl;
+				cin >> fechaReporteBonita;
+				cout << "Ingrese la edad del cliente: " << endl;
+				cin >> edadCliente;
+				cout << "Ahora ingrese la altura del cliente: " << endl;
+				cin >> alturaCliente;
+				cout << "Ahora el peso del cliente: " << endl;
+				cin >> pesoCliente;
+				cout << "Ahora ingrese el porcentaje de musculo del cliente: " << endl;
+				cin >> porcentajeMusculo;
+				cout << "Ahora ingrese el porcentaje de grasa viceral: " << endl;
+				cin >> grasaViceral;
+				cout << "Ahora toca ingresar las mediciones de cintura, cadera, pecho y muslo. EN ESTE ORDEN!!!" << endl;
+				cin >> cintura;
+				cin >> cadera;
+				cin >> pecho;
+				cin >> muslo;
+				RN->setAlturaCliente(alturaCliente);
+				RN->setEdadCliente(edadCliente);
+				RN->setFechaReporte(fechaReporteFea);
+				RN->setFechaReporteBonita(fechaReporteBonita);
+				RN->setGrasaViceral(grasaViceral);
+				RN->setIdCliente(idCliente);
+				RN->setInstructor(ins);
+				RN->setMedidasCadera(cadera);
+				RN->setMedidasCintura(cintura);
+				RN->setMedidasMuslo(muslo);
+				RN->setMedidasPecho(pecho);
+				RN->setNombreCliente(nombreCliente);
+				RN->setPesoCliente(pesoCliente);
+				RN->setPorcentajeMusculo(porcentajeMusculo);
+				RN->setSexoCliente(sexoCliente);
+				if (gym.ingresarReporteClienteEspecifico(correoClient, idInstructor, RN) == true) {
+					cout << vista.procesoHecho();
+					system("pause");
+				}
+				else {
+					cout << vista.procesoError();
+					system("pause");
+				}
 			}
+			else if (opc == 2) {
+				string correoCl;
+				cout << "Por favor, ingrese el correo del cliente que desea ver el reporte:" << endl;
+				cin >> correoCl;
+				if (gym.mostrarHistrorialReportesOrdenado(correoCl) == "") {
+					cout << vista.procesoError();
+					cout << "Puede que no exista un cliente con ese correo o se digito mal..." << endl;
+					cout << "Si no sabe el correo del cliente vya busquelo en el menu de informes!!!" << endl;
+					system("pause");
+				}
+				else {
+					cout << gym.mostrarHistrorialReportesOrdenado(correoCl) << endl;;
+					bool haceEjercicio;
+					int posSucursal;
+					int opcReporte;
+					cin >> posSucursal;
+					cout << "Ahora seleccione la posicion del reporte que quiere ver en detalle: " << endl;
+					cin >> opcReporte;
+					cout << "El cliente hace mucho ejercicio??? Si=1||No=0" << endl;
+					cin >> haceEjercicio;
+					cout << gym.mostrarReporteEsp(opcReporte,posSucursal,correoCl,haceEjercicio) << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 3) {
+				int codSucur;
+				cout << "Ingrese el codigo de la sucursal: ";
+				cin >> codSucur;
+				cout << endl;
+				if (gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) == "") {
+					cout << vista.procesoError();
+					cout << "Puede que esa sucursal no exista o se ingreso mal el ID..." << endl;
+					system("pause");
+				}
+				else {
+					cout << gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) << endl;
+					system("pause");
+				}
+			}
+			else {
+				cout << vista.procesoHecho();
+				system("pause");
+			}
+			break;
+		case 4:
+			cout << vista.menuDeRutinas();
+			cin >> opc;
+			if (opc == 1) {
+				Ejercicio* EN = new Ejercicio;
+				string nombreEjercicio;
+				string tipoDeEjercicio;
+				cout << "Indique el nombre del ejercicio:" << endl;
+				cin >> nombreEjercicio;
+				cout << "Indique que parte del cuerpor trabaja la rutina: pecho-triceps, biceps o piernas-espalda." << endl;
+				cin >> tipoDeEjercicio;
+				EN->setNombre(nombreEjercicio);
+				EN->setTipo(tipoDeEjercicio);
+				if (gym.agregarEjercicio(EN) == true) {
+					cout << vista.procesoHecho() << endl;
+					system("pause");
+				}
+				else {
+					cout << vista.procesoError() << endl;
+					cout << "Puede que la bateria de ejercicios este llena...." << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 2) {
+				int opcionEjercicio;
+				string correoCliente;
+				cout << "Ingrese el correo del cliente al que le quiere asignar el ejercicio: " << endl;
+				cin >> correoCliente;
+				cout << gym.mostrarbateriaDeEjercicos()<<endl;
+				cout << "Por favor indique el numero del ejercicio que le quiere asignar al cliente: " << endl;
+				cin >> opcionEjercicio;
+				if (gym.insertarEjercicioEnRutinaCliente(opcionEjercicio, correoCliente) == true) {
+					cout << vista.procesoHecho() << endl;
+					system("pause");
+				}
+				else {
+					cout << vista.procesoError();
+					cout << "Puede que ya no se admitan mas ejercicicos en la rutina del cliente...O se ingreso algo mal..." << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 3) {
+				string coorreoCliente;
+				cout << "Por favor, ingrese el correo del cliente para consultar la rutina del mismo: " << endl;
+				cin >> coorreoCliente;
+				if (gym.mostrarRutinaClienteEsp(coorreoCliente) == "") {
+					cout << vista.procesoError() << endl;
+					cout << "Puede que no haya ningun cliente con ese correo...." << endl;
+					system("pause");
+				}
+				else {
+					cout << gym.mostrarRutinaClienteEsp(coorreoCliente) << endl;
+					system("pause");
+				}
+			}
+			else {
+				cout << vista.procesoHecho();
+				system("pause");
+			}
+			break;
+		case 5:
+			cout << vista.menuDeClases()<<endl;
+			cin >> opc;
+			if (opc == 1) {
+				Clase* ClaseN = new Clase;
+				int idSucursaal;
+				int idInstructor;
+				cout << "Primero ingrese el id de la sucursal a la que va agregar esta clase:" << endl;
+				cin >> idSucursaal;
+				cout << gym.mostrarInstructoresPorSucursal(idSucursaal) << endl;
+				cout << "Ahora ingrese seleccione e ingrese el id del intructor que dara la clase: " << endl;
+				cout << "OJO. La especialidad del instructor debe ser igual a la especialidad de la clase!!!" << endl;
+				cin >> idInstructor;
+				ins = gym.encontrarInstructor(idSucursaal, idInstructor);
+				int idClase;
+				int capacidad;
+				string salon;
+				string horario;
+				string espClases;
+				cout << "Ingrese el codigo de la clase: " << endl;
+				cin >> idClase;
+				cout << "Ingrese la capacidad maxima de la clase: " << endl;
+				cin >> capacidad;
+				cout << "Ingrese el salon donde se va impartir la clase: " << endl;
+				cin >> salon;
+				cout << "Ingrese el horario de la clase con este formato: L:12 - 2p.m" << endl;
+				cin >> horario;
+				cout << vista.tablaEspecialidades() << endl;
+				cout << "basado en la tabla de especialidades. Por favor seleccione una para la clase:" << endl;
+				cin >> espClases;
+				ClaseN->setCapacidad(capacidad);
+				ClaseN->setClaseEspecialidad(espClases);
+				ClaseN->setCodigo(idClase);
+				ClaseN->setHorario(horario);
+				ClaseN->setInstructor(ins);
+				ClaseN->setSalon(salon);
+				if (gym.agregarClaseASucursal(idSucursaal, ClaseN) == true) {
+					cout << vista.procesoHecho();
+					system("pause");
+				}
+				else {
+					cout << vista.procesoError();
+					cout << "Puede que ya no se puedan agregar mas clases a esta sucursal...O algo se ingreso mal..." << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 2) {
+				int codSucur;
+				cout << "Ingrese el codigo de alguna sucursal: " << endl;
+				cout << "Si no se acuerda del codigo vaya reviselo en el menu de informes..." << endl;
+				cin >> codSucur;
+				if (gym.mostrarClasesPorSucursal(codSucur) == "") {
+					cout << vista.procesoError() << endl;
+					cout << "Puede que esa sucursal no exista o se ingreso el codigo mal..." << endl;
+					system("pause");
+				}
+				else {
+					cout << gym.mostrarClasesPorSucursal(codSucur) << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 3) {
+				int codSucursal;
+				cout << "Primero ingrese la ID de la sucursal donde se encuentra la clase y el cliente que se va a matricular: " << endl;
+				cin >> codSucursal;
+				int codClase;
+				cout << gym.mostrarClasesPorSucursal(codSucursal) << endl;
+				cout << "Ahora basado en las clases anteriores seleccione el codigo de alguna: " << endl;
+				cout << "Si no aparece nada es muy probable que no existan clases en esta sucursal, CREE NUEVAS CLASES!!!" << endl;
+				cin >> codClase;
+				string CorreoClient;
+				cout << gym.mostrarClientesPorSucursal(codSucursal);
+				cout << "Ahora basado en los clientes anterirores, seleccione el correo del  cliente que quiere matricular:" << endl;
+				cin >> CorreoClient;
+				gym.matricularClienteAClase(codSucursal, codClase, CorreoClient);
+			}
+			else if (opc == 4) {
+				int cCliente;
+				int cSucursal;
+				cout << "Ingrese la ID de la sucursal: " << endl;
+				cin >> cSucursal;
+				cout << gym.mostrarClasesPorSucursal(cSucursal) << endl;
+				cout << "Ahora basado en las clases anteriores seleccione el codigo de alguna: " << endl;
+				cin >> cCliente;
+				if (gym.mostrarClientesPorClaseEsp(cSucursal, cCliente) == "") {
+					cout << vista.procesoError() << endl;
+					cout << "Puede que se ingreso mal la id de la sucursal o algo asi..." << endl;
+					system("pause");
+				}
+				else {
+					cout<<gym.mostrarClientesPorClaseEsp(cSucursal, cCliente) << endl;
+					system("pause");
+				}
+			}
+			else if (opc == 5) {
+				int IDSucursal;
+				string CorreoC;
+				cout << "Ingrese el ID de una sucursal: " << endl;
+				cin >> IDSucursal;
+				cout << gym.mostrarClientesPorSucursal(IDSucursal);
+				cout << "Ahora basado en los clientes anteriores, ingrese el correo del cliente al que desea verificar sus clases matriculadas." << endl;
+				cin >> CorreoC;
+				if (gym.mostrarClasesMatriculadasDeUnCliente(IDSucursal, CorreoC) == "") {
+					cout << vista.procesoError() << endl;
+					cout << "Puede que el cliente o la sucursal se ingresaron erroneamente..." << endl;
+					system("pause");
+				}
+				else {
+					cout << gym.mostrarClasesMatriculadasDeUnCliente(IDSucursal, CorreoC) << endl;
+					system("pause");
+				}
+			}
+			else {
+				cout << vista.procesoHecho();
+				system("pause");
+			}
+			break;
+			case 6:
+				cout << "Muy bien, cerrando programa..." << endl;
+				system("pause");
+				seguir = false;
+				delete s1;
+				delete s2;
+				delete s3;
+				delete s4;
+				delete s5;
+				delete s6;
+				delete s7;
+				delete s8;
+				delete s9;
+				delete s10;
+				delete I1;
+				delete I2;
+				delete I3;
+				delete I4;
+				delete I5;
+				delete C1;
+				delete C2;
+				delete C3;
+				delete C4;
+				delete C5;
+				delete ins;
 
 		}
 

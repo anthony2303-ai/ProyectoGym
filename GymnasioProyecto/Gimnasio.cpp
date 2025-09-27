@@ -195,10 +195,10 @@ string Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
 }
 
 	///////////////////////////////////////////////////////////
-	string Gimnasio::mostrarReporteEsp(int opcReporte ,int posSucursal, string correoCliente) {
+	string Gimnasio::mostrarReporteEsp(int opcReporte ,int posSucursal, string correoCliente,bool haceEjercicio) {
 		stringstream s;
 		if (opcReporte >= 0 && opcReporte <= 10) {
-			s << sucursales[posSucursal]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcReporte) << endl;
+			s << sucursales[posSucursal]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcReporte, haceEjercicio) << endl;
 		}
 		else {
 			s<<"Error el sistema no almacena mas de 10 reportes, intentelo mas tarde." << endl;

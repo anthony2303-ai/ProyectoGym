@@ -245,7 +245,18 @@ int Reporte::consumoAdecuadoAgua() {
 	return cantidadVasosAgua;
 }
 
-string Reporte::toString() {
+string Reporte::miniToString() {
+	stringstream s;
+	s << "La fecha del reporte de mediciones es: " << fechaReporteBonita << endl
+		<< "Nombre del cliente: " << nombreCliente << endl
+		<< "ID del cliente: " << idCliente << endl
+		<< "Sexo del cliente (H || M): " << sexoCliente << endl
+		<< "La edad del cliente es: " << edadCliente << endl;
+	return s.str();
+}
+
+
+string Reporte::toString(bool haceEjercicio) {
 	stringstream s;
 	s << "La fecha del reporte de mediciones es: " << fechaReporteBonita << endl
 		<< "Nombre del cliente: " << nombreCliente << endl
@@ -269,7 +280,7 @@ string Reporte::toString() {
 		s << "Por su nivel de IMC, el cliente se considera de alto riesgo";
 	}
 	s << "El porcentaje de grasa corporal del cliente es: " << calcularGrasaCorporal() << endl
-		<< "La cantidad adecuada de proteína que debe consumir el cliente es: " << consumoAdecuadoProteina(true) << endl
+		<< "La cantidad adecuada de proteína que debe consumir el cliente es: " << consumoAdecuadoProteina(haceEjercicio) << endl
 		<< "La cantidad adecuada de vasos de agua de 250 ml que debe consumir el cliente es : " << consumoAdecuadoAgua() << endl;
 	return s.str();
 }

@@ -32,7 +32,7 @@ public:
 
 	bool ingresarReporteClienteEspecifico(string, int, Reporte*);
 	string mostrarHistrorialReportesOrdenado(string);
-	string mostrarReporteEsp(int, int, string);
+	string mostrarReporteEsp(int, int, string,bool);
 
 	string mostrarIMCdeClientesPorSucursalEsp(int);
 

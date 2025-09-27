@@ -64,5 +64,7 @@ public:
 	float calcularGrasaCorporal();
 	float consumoAdecuadoProteina(bool);
 	int consumoAdecuadoAgua();
-	string toString();
+	string toString(bool);
+	string miniToString();
+
 };

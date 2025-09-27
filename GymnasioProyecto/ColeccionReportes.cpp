@@ -27,8 +27,8 @@ ColeccionReportes::~ColeccionReportes() {
 	delete[] reportes;
 }
 
-string ColeccionReportes::obtenerReporte(int pos) {
-	return reportes[pos]->toString();
+string ColeccionReportes::obtenerReporte(int pos,bool haceEjercicio) {
+	return reportes[pos]->toString(haceEjercicio);
 }
 
 string ColeccionReportes::obtenerIMCReporte() {
@@ -54,7 +54,7 @@ void ColeccionReportes::eliminarReporte(int posicion) {
 string ColeccionReportes::toString() const {
 	stringstream s;
 	for (int i = 0; i < can; i++) {
-		s << "El reporte número " << i << " es: " << reportes[i]->toString();
+		s << "El reporte número " << i << " es: " << reportes[i]->miniToString();
 	}
 	return s.str();
 }
