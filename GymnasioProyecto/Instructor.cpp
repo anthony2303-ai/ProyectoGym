@@ -12,15 +12,11 @@ Instructor::Instructor(int cedula, string nombre, int telefono, string correo, s
 	this->correo = correo;
 	this->cantidadEspecialidades = 0;
 	this->fechaNacimiento = fechaNacimiento;
-	if (cantidadEspecialidades > 0) {
-		especialidades[0] = especialidad1;
+	if (cantidadEspecialidades < 8) {
+		especialidades[cantidadEspecialidades] = especialidad1;
 		cantidadEspecialidades++;
 	}
-	else {
-		cantidadEspecialidades = 1;
-		especialidades[0] = especialidad1;
-		cantidadEspecialidades++;
-	}
+	
 }
 
 Instructor::Instructor() {
@@ -30,7 +26,7 @@ Instructor::Instructor() {
 	correo = "";
 	fechaNacimiento = "";
 	for (int i = 0;i < 8; i++) {
-		especialidades[i] = " ";
+		especialidades[i] = "-";
 	}
 	cantidadEspecialidades = 0;
 }
@@ -89,23 +85,26 @@ bool Instructor::buscarEspecialidad(string especialidad) {
 	return especialidadEncontrada;
 }
 
-void Instructor::ingresarEspecialidad(string especialidad) {
+bool Instructor::ingresarEspecialidad(string especialidad) {
 	if (cantidadEspecialidades < 8 && buscarEspecialidad(especialidad) == false) {
 		especialidades[cantidadEspecialidades] = especialidad;
+		cantidadEspecialidades++;
+		return true;
 	}
-	cantidadEspecialidades++;
+	return false;
 }
 
-string Instructor::toString() const {
+string Instructor::toString() {
 	stringstream s;
-	s << "La cédula del instructor es: " << cedula << endl
+	s << "La cedula del instructor es: " << cedula << endl
 		<< "El nombre del instructor es: " << nombre << endl
 		<< "El telefono del instructor es: " << telefono << endl
 		<< "El correo del instructor es: " << correo << endl
 		<< "La fecha de nacimiento del instructor es: " << fechaNacimiento << endl;
-
+	int cont = 0;
 	for (int i = 0; i < cantidadEspecialidades; i++) {
-		s << "La especialidad " << i + 1 << "del instructor es: " << especialidades[i] << endl;
+		cont = cont + 1;
+		s << "La especialidad " << cont << " del instructor es: " << especialidades[i] << endl;
 	}
 	return s.str();
 }

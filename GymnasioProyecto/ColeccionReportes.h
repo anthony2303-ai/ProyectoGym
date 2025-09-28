@@ -15,7 +15,7 @@ public:
 	string obtenerIMCReporte();
 	void insertarReporte(Reporte*);
 	void eliminarReporte(int);
-	string toString() const;
+	string toString();
 	void ordenarPorFecha();
 
 };

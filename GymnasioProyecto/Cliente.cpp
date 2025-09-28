@@ -24,7 +24,7 @@ Cliente::Cliente(int cedula, string nombre, int telefono, string correo, string 
 	}
 	rutina = new Ejercicio * [3];
 	for (int i = 0; i < 3;i++) {
-		rutina = nullptr;
+		rutina[i] = nullptr;
 	}
 
 }
@@ -47,7 +47,7 @@ Cliente::Cliente() {
 	}
 	rutina = new Ejercicio * [3];
 	for (int i = 0; i < 3;i++) {
-		rutina = nullptr;
+		rutina[i] = nullptr;
 	}
 
 }
@@ -76,6 +76,14 @@ string Cliente::getFechaNacimiento() {
 
 ColeccionReportes Cliente::getColeccionReportes() {
 	return reporte;
+}
+
+void Cliente::insetarReporteAColeccion(Reporte* r) {
+	reporte.insertarReporte(r);
+}
+
+void Cliente::ordenarReportesPorFecha() {
+	reporte.ordenarPorFecha();
 }
 
 char Cliente::getSexo() {
@@ -119,10 +127,13 @@ void Cliente::insertarEjercicio(Ejercicio* e) {
 		rutina[canRutina] = e;
 		canRutina++;
 	}
-	else { cout << "Error, limite de ejercicios alcanzado." << endl; }
+	else {
+		cout << "Error no se peuden agregar mas ejercicios a la rutina de este cliente"<<endl;
+	}
+	
 }
 
-string Cliente::toString() const {
+string Cliente::toString(){
 	stringstream s;
 	s << "La cedula del cliente es: " << cedula << endl
 		<< "El nombre del cliente es: " << nombre << endl
@@ -134,7 +145,7 @@ string Cliente::toString() const {
 	return s.str();
 }
 
-string Cliente::mostrarRutina() const {
+string Cliente::mostrarRutina(){
 	stringstream s;
 	s << "La rutina del cliente: "<<nombre<<" cedula: " << cedula << " y el correo: " << correo <<"es: "<< endl;
 	for (int i = 0; i < canRutina; i++) {
@@ -143,7 +154,7 @@ string Cliente::mostrarRutina() const {
 	return s.str();
 }
 
-Instructor* Cliente::getInstructor() const {
+Instructor* Cliente::getInstructor(){
 	return instructor;
 }
 
@@ -157,7 +168,7 @@ void Cliente::insertarClase(Clase* c) {
 	}
 }
 
-string Cliente::mostrarClasesMatriculadas() const{
+string Cliente::mostrarClasesMatriculadas(){
 	stringstream s;
 	s<<"Las clases matriculadas del cliente: " << nombre << " cedula: " << cedula << " y el correo: " << correo << "son: " << endl;
 	for (int i = 0;i < canClases;i++) {
@@ -176,4 +187,16 @@ bool Cliente::buscarClaseMatriculada(int codClase) {
 
 	return false;
 
+}
+
+string Cliente::mostrarReportes() {
+	return reporte.toString();
+}
+
+string Cliente::obtenerReporteGrande(int pos, bool haceEjercico) {
+	return reporte.obtenerReporte(pos, haceEjercico);
+}
+
+string Cliente::obtenerIMC() {
+	return reporte.obtenerIMCReporte();
 }

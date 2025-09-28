@@ -29,11 +29,10 @@ public:
 	void setCorreo(string);
 	void setFechaNacimiento(string);
 	
-	string toString() const;
+	string toString();
 	//void buscarNombreEspecialidad(string);
 	bool buscarEspecialidad(string);
-	void ingresarEspecialidad(string);
-	//void eliminarEspecialidad(string);
-	//string listarEspecialidades();	
+	bool ingresarEspecialidad(string);
+	//void eliminarEspecialidad(string);	
 	
 };

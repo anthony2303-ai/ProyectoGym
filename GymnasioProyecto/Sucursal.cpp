@@ -148,11 +148,9 @@ string Sucursal::toString() {
 }
 
 void Sucursal::insertarCliente(Cliente* cliente) {
-	for (int i = 0; i < tamanoClientes; i++) {
-		if (clientes[i] == nullptr) {
-			clientes[i] = cliente;
-			cantidadClientes++;
-		}
+	if (cantidadClientes < tamanoClientes) {
+		clientes[cantidadClientes] = cliente;
+		cantidadClientes++;
 	}
 }
 
@@ -247,7 +245,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 	
 	s << "======================Clientes con delgadez severa: ===========================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-severa") {
+		if (clientes[i]->obtenerIMC() == "Delgadez-severa") {
 			s << clientes[i]->toString();
 			delgadezSevera++;
 		}
@@ -255,7 +253,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con delgadez moderada: =========================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-moderada") {
+		if (clientes[i]->obtenerIMC() == "Delgadez-moderada") {
 			s << clientes[i]->toString();
 			delgadezModerada++;
 		}
@@ -263,7 +261,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con delgadez leve: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Delgadez-leve") {
+		if (clientes[i]->obtenerIMC() == "Delgadez-leve") {
 			s << clientes[i]->toString();
 			delgadezLeve++;
 		}
@@ -271,7 +269,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con un IMC normal: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Normal") {
+		if (clientes[i]->obtenerIMC() == "Normal") {
 			s << clientes[i]->toString();
 			normal++;
 		}
@@ -279,7 +277,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con Pre-Obesidad: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Pre-obesidad") {
+		if (clientes[i]->obtenerIMC() == "Pre-obesidad") {
 			s << clientes[i]->toString();
 			PreObesidad++;
 		}
@@ -287,7 +285,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con obecidad leve: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-leve") {
+		if (clientes[i]->obtenerIMC() == "Obesidad-leve") {
 			s << clientes[i]->toString();
 			ObesidadLeve++;
 		}
@@ -295,7 +293,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con obecidad moderada: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-media") {
+		if (clientes[i]->obtenerIMC() == "Obesidad-media") {
 			s << clientes[i]->toString();
 			ObesidadModerada++;
 		}
@@ -303,7 +301,7 @@ string Sucursal::mostrarClientesSegunIMC() {
 
 	s << "======================Clientes con obecidad Morbida: =============================" << endl;
 	for (int i = 0;i < cantidadClientes;i++) {
-		if (clientes[i]->getColeccionReportes().obtenerIMCReporte() == "Obesidad-morbida") {
+		if (clientes[i]->obtenerIMC() == "Obesidad-morbida") {
 			s << clientes[i]->toString();
 			obesidadMorbida++;
 		}

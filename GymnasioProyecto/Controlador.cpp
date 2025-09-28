@@ -37,8 +37,8 @@ void Controlador::menuSupremo() {
 	I2->ingresarEspecialidad("Pesas");
 	I2->ingresarEspecialidad("TRX");
 	Instructor* I3 = new Instructor(2003, "Arnold", 70140003, "schwarzenegger@powerLab.com", "30/6/1947", "Pesas");
-	I3->ingresarEspecialidad("TRX");
 	I3->ingresarEspecialidad("HIIT");
+	I3->ingresarEspecialidad("TRX");
 	Instructor* I4 = new Instructor(2004, "Maria",70140004, "maria@powerLab.com","4/10/2000","spinning");
 	Instructor* I5 = new Instructor(2005, "Rocky", 7014005, "rocky@powerLab.com", "6/6/1946", "CrossFit");
 	I5->ingresarEspecialidad("HIIT");
@@ -66,7 +66,11 @@ void Controlador::menuSupremo() {
 	gym.agregarEjercicio(E4);
 	gym.agregarEjercicio(E5);
 
+	Reporte* r1 = new Reporte(2025423, "23/4/2025", "Valeria", 19, 1.60, 69.4, 'F', 3001, 43.3, 55, 44, 20, 60, 80, I3);
+	Reporte* r2 = new Reporte(2024122, "22/1/2024", "Valeria", 18, 1.60, 65, 'F', 3001, 43, 52, 40, 23, 64, 50, I1);
+	
 	Cliente* C1 = new Cliente(3001, "Valeria", 25601001, "correo1", "23/4/2005", 'F', "7/8/2025", I1);
+	
 	Cliente* C2 = new Cliente(3002, "Fabian", 25601002, "correo2", "12/12/2000", 'M', "30/4/2025", I3);
 	gym.agregarClienteASucursales(1001, C1);
 	gym.agregarClienteASucursales(1001, C2);
@@ -76,7 +80,9 @@ void Controlador::menuSupremo() {
 	gym.agregarClienteASucursales(1002, C3);
 	gym.agregarClienteASucursales(1002, C4);
 	gym.agregarClienteASucursales(1002, C5);
-
+	gym.ingresarReporteClienteEspecifico(1001,"correo1", 2003, r1);
+	gym.ingresarReporteClienteEspecifico(1001,"correo1", 2001, r2);
+	gym.insertarEjercicioEnRutinaCliente(E2, "correo1");
 	do {
 		cout << vista.menuPrincipal() << endl;
 		cin >> opc;
@@ -151,7 +157,7 @@ void Controlador::menuSupremo() {
 				cout << gym.mostrarTodasSucursales();
 				cout << "Ahora ingrese el codigo de la sucursal a la que va ingresar el cliente: " << endl;
 				cin >> codIngresoSucursal;
-				gym.mostrarInstructoresPorSucursal(codIngresoSucursal);
+				cout<<gym.mostrarInstructoresPorSucursal(codIngresoSucursal)<<endl;
 				cout << "Ahora ingrese el id de el intructor que quiere agregarle al cliente: " << endl;
 				cout << "NOTA: si la lista sale vacia o no si aun su intructor no esta agregado. Ingresar 0." << endl;
 				cin >> codInstructorCliente;
@@ -198,6 +204,7 @@ void Controlador::menuSupremo() {
 				cout << "Ingrese el correo del intructor: " << endl;
 				cin >> correoI;
 				cout << "Ingrese la fecha de nacimiento del intructor: " << endl;
+				cin >> fechaNacimientoI;
 				in->setCedula(cedulaI);
 				in->setCorreo(correoI);
 				in->setFechaNacimiento(fechaNacimientoI);
@@ -339,7 +346,7 @@ void Controlador::menuSupremo() {
 				int idSucursal;
 				int idInstructor;
 				string correoClient;
-				cout << "Primero ingrese el id de la sucursal a la que pertenece el instructor que va a hacer el reporte: " << endl;
+				cout << "Primero ingrese el id de la sucursal a la que pertenece el cliente y el instructor que va a hacer el reporte: " << endl;
 				cin >> idSucursal;
 				cout << gym.mostrarInstructoresPorSucursal(idSucursal) << endl;
 				cout << "Ahora ingrese el id de algun instructor de los que estan aqui arriba: ";
@@ -399,7 +406,7 @@ void Controlador::menuSupremo() {
 				RN->setPesoCliente(pesoCliente);
 				RN->setPorcentajeMusculo(porcentajeMusculo);
 				RN->setSexoCliente(sexoCliente);
-				if (gym.ingresarReporteClienteEspecifico(correoClient, idInstructor, RN) == true) {
+				if (gym.ingresarReporteClienteEspecifico(idSucursal,correoClient, idInstructor, RN) == true) {
 					cout << vista.procesoHecho();
 					system("pause");
 				}
@@ -657,7 +664,13 @@ void Controlador::menuSupremo() {
 				delete C4;
 				delete C5;
 				delete ins;
-
+				delete E1;
+				delete E2;
+				delete E3;
+				delete E4;
+				delete E5;
+				delete r1;
+				delete r2;
 		}
 
 

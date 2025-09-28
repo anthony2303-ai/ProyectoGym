@@ -43,12 +43,17 @@ public:
 	void setSexo(char);
 	void setColeccionReportes(ColeccionReportes r);
 	void setIntructor(Instructor*);
-	Instructor* getInstructor() const;
+	Instructor* getInstructor();
 	void insertarEjercicio(Ejercicio*);
-	string mostrarRutina() const;
-	string toString() const;
+	string mostrarRutina();
+	string toString();
 	void insertarClase(Clase*);
-	string mostrarClasesMatriculadas() const;
+	string mostrarClasesMatriculadas();
 	bool buscarClaseMatriculada(int);
+	void insetarReporteAColeccion(Reporte*);
+	void ordenarReportesPorFecha();
+	string mostrarReportes();
+	string obtenerReporteGrande(int, bool);
+	string obtenerIMC();
 
 };

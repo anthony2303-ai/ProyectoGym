@@ -30,7 +30,7 @@ public:
 	string mostrarInstructoresPorSucursal(int);
 	string mostrarInstructoresPorEspecialidad(string);
 
-	bool ingresarReporteClienteEspecifico(string, int, Reporte*);
+	bool ingresarReporteClienteEspecifico(int,string, int, Reporte*);
 	string mostrarHistrorialReportesOrdenado(string);
 	string mostrarReporteEsp(int, int, string,bool);
 

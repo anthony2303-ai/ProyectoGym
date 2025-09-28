@@ -77,8 +77,7 @@ bool Gimnasio::agregarEspecialidadNuevaaInstructor(int codInstructor, string esp
 
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarInstructor(codInstructor) == nullptr)) {
-			sucursales[i]->buscarInstructor(codInstructor)->ingresarEspecialidad(especialidad);
-			return true;
+			return sucursales[i]->buscarInstructor(codInstructor)->ingresarEspecialidad(especialidad);
 		}
 	}
 	return false;
@@ -163,10 +162,10 @@ string Gimnasio::mostrarInstructoresPorEspecialidad(string esp) {
 	return s.str();
 }
 
-bool Gimnasio::ingresarReporteClienteEspecifico(string correoCliente, int idInstructor, Reporte* r) {
+bool Gimnasio::ingresarReporteClienteEspecifico(int sucursal,string correoCliente, int idInstructor, Reporte* r) {
 	for (int i = 0; i < canSucursales; i++) {
-		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr) && !(sucursales[i]->buscarInstructor(idInstructor) == nullptr)) {
-			sucursales[i]->buscarCliente(correoCliente)->getColeccionReportes().insertarReporte(r);
+		if (sucursales[i]->getCodigo() == sucursal) {
+			sucursales[i]->buscarCliente(correoCliente)->insetarReporteAColeccion(r);
 			return true;
 		}
 	}
@@ -179,7 +178,7 @@ string Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
 	int sucursalDelCliente = 0;
 	for (int i = 0; i < canSucursales; i++) {
 		if (!(sucursales[i]->buscarCliente(correoCliente) == nullptr)) {
-			sucursales[i]->buscarCliente(correoCliente)->getColeccionReportes().ordenarPorFecha();
+			sucursales[i]->buscarCliente(correoCliente)->ordenarReportesPorFecha();
 			clientEncontrado = true;
 			sucursalDelCliente = i;
 		}
@@ -187,7 +186,7 @@ string Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
 	}
 
 	if (clientEncontrado == true) {
-		s << sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->getColeccionReportes().toString();
+		s << sucursales[sucursalDelCliente]->buscarCliente(correoCliente)->mostrarReportes();
 		s << "La posicion de la sucursal es: " << sucursalDelCliente << ", por favor ingreselo de nuevo en la siguiente parte." << endl;
 		return s.str();
 	}
@@ -198,7 +197,7 @@ string Gimnasio::mostrarHistrorialReportesOrdenado(string correoCliente) {
 	string Gimnasio::mostrarReporteEsp(int opcReporte ,int posSucursal, string correoCliente,bool haceEjercicio) {
 		stringstream s;
 		if (opcReporte >= 0 && opcReporte <= 10) {
-			s << sucursales[posSucursal]->buscarCliente(correoCliente)->getColeccionReportes().obtenerReporte(opcReporte, haceEjercicio) << endl;
+			s << sucursales[posSucursal]->buscarCliente(correoCliente)->obtenerReporteGrande(opcReporte,haceEjercicio) << endl;
 		}
 		else {
 			s<<"Error el sistema no almacena mas de 10 reportes, intentelo mas tarde." << endl;
@@ -214,6 +213,7 @@ string Gimnasio::mostrarIMCdeClientesPorSucursalEsp(int codigoSucursal) {
 		if (sucursales[i]->getCodigo() == codigoSucursal) {
 			posSucursal = i;
 			encontrada = true;
+			break;
 		}
 	}
 	if (encontrada = true) {
