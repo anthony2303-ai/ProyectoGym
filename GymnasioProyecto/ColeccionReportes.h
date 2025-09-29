@@ -9,7 +9,6 @@ private:
 	int can;
 public:
 	ColeccionReportes();
-	//ColeccionReportes(Reporte*);
 	virtual ~ColeccionReportes();
 	string obtenerReporte(int,bool);
 	string obtenerIMCReporte();
@@ -17,5 +16,4 @@ public:
 	void eliminarReporte(int);
 	string toString();
 	void ordenarPorFecha();
-
 };

@@ -68,6 +68,7 @@ void Controlador::menuSupremo() {
 
 	Reporte* r1 = new Reporte(2025423, "23/4/2025", "Valeria", 19, 1.60, 69.4, 'F', 3001, 43.3, 55, 44, 20, 60, 80, I3);
 	Reporte* r2 = new Reporte(2024122, "22/1/2024", "Valeria", 18, 1.60, 65, 'F', 3001, 43, 52, 40, 23, 64, 50, I1);
+	Reporte* r3 = new Reporte(2025522, "22/5/2025", "Fabian", 18, 1.81, 74, 'M', 3001, 43, 52, 40, 23, 64, 50, I1);
 	
 	Cliente* C1 = new Cliente(3001, "Valeria", 25601001, "correo1", "23/4/2005", 'F', "7/8/2025", I1);
 	
@@ -82,6 +83,7 @@ void Controlador::menuSupremo() {
 	gym.agregarClienteASucursales(1002, C5);
 	gym.ingresarReporteClienteEspecifico(1001,"correo1", 2003, r1);
 	gym.ingresarReporteClienteEspecifico(1001,"correo1", 2001, r2);
+	gym.ingresarReporteClienteEspecifico(1001, "correo2", 2001, r3);
 	gym.insertarEjercicioEnRutinaCliente(E2, "correo1");
 	do {
 		cout << vista.menuPrincipal() << endl;
@@ -441,16 +443,27 @@ void Controlador::menuSupremo() {
 			}
 			else if (opc == 3) {
 				int codSucur;
+				bool todosTienenReporte;
 				cout << "Ingrese el codigo de la sucursal: ";
 				cin >> codSucur;
+				cout << "ALERTA: si existe algun cliente que NO tenga un reporte por favor ingrese 0" << endl;
+				cout << "De lo contrario, si todos los clientes tiene un reporte, por favor ingrese 1" << endl;
+				cout << "SIN MIENTE EL SISTEMA EXPLOTARA, SEA SINCERO!!!!" << endl;
+				cin >> todosTienenReporte;
 				cout << endl;
-				if (gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) == "") {
-					cout << vista.procesoError();
-					cout << "Puede que esa sucursal no exista o se ingreso mal el ID..." << endl;
-					system("pause");
+				if (todosTienenReporte == true) {
+					if (gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) == "") {
+						cout << vista.procesoError();
+						cout << "Puede que esa sucursal no exista o se ingreso mal el ID..." << endl;
+						system("pause");
+					}
+					else {
+						cout << gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) << endl;
+						system("pause");
+					}
 				}
 				else {
-					cout << gym.mostrarIMCdeClientesPorSucursalEsp(codSucur) << endl;
+					cout << "Vaya e ingrese al menos 1 reporte en cada cliente porfa..." << endl;
 					system("pause");
 				}
 			}
@@ -671,6 +684,7 @@ void Controlador::menuSupremo() {
 				delete E5;
 				delete r1;
 				delete r2;
+				delete r3;
 				gym.~Gimnasio();
 		}
 

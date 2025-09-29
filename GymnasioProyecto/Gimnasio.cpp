@@ -22,11 +22,13 @@ Gimnasio::Gimnasio() {
 Gimnasio::~Gimnasio() {
 	for (int i = 0; i < 30; i++) {
 		delete sucursales[i];
+		sucursales[i]->~Sucursal();
 	}
 	delete[] sucursales;
 
 	for (int i = 0;i < 10; i++) {
 		delete ejercicios[i];
+		ejercicios[i]->~Ejercicio();
 	}
 
 	delete[] ejercicios;

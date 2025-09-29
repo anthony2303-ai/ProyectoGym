@@ -165,17 +165,17 @@ void Reporte::setFechaReporteBonita(string fechaBonita) {
 
 float Reporte::calcularBaseEdadMetabolica() {
 	float TMB = 0;
-	if (sexoCliente == 'H') {
+	if (sexoCliente == 'M') {
 		TMB = ((10 * pesoCliente) + (6.25 * alturaCliente) - (5 * edadCliente) + 5);
 	}
-	else if (sexoCliente == 'M') {
+	else if (sexoCliente == 'F') {
 		TMB = ((10 * pesoCliente) + (6.25 * alturaCliente) - (5 * edadCliente) - 161);
 	}
 	return TMB;
 }
 
 float Reporte::calcularIMC() {
-	float IMC = (pesoCliente / (alturaCliente) * (alturaCliente));
+	float IMC = pesoCliente / (alturaCliente * alturaCliente);
 	return IMC;
 }
 
