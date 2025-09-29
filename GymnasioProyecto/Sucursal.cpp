@@ -79,14 +79,6 @@ void Sucursal::insertarInstructor(Instructor* instructor) {
 	}
 }
 
-Instructor* Sucursal::buscarInstructor(string nombre) {
-	for (int i = 0; i < cantidadInstructores; i++) {
-		if (instructores[i]->getNombre() == nombre) {
-			return instructores[i];
-		}
-	}
-	return nullptr;
-}
 
 Clase* Sucursal::buscarClase(int codigo) {
 	for (int i = 0; i < canClases; i++) {

@@ -671,6 +671,7 @@ void Controlador::menuSupremo() {
 				delete E5;
 				delete r1;
 				delete r2;
+				gym.~Gimnasio();
 		}
 
 

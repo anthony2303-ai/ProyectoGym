@@ -30,9 +30,7 @@ public:
 	void setFechaNacimiento(string);
 	
 	string toString();
-	//void buscarNombreEspecialidad(string);
 	bool buscarEspecialidad(string);
 	bool ingresarEspecialidad(string);
-	//void eliminarEspecialidad(string);	
 	
 };

@@ -39,7 +39,7 @@ public:
 	void setTelefono(int);
 	string toString();
 	void insertarInstructor(Instructor*);
-	Instructor* buscarInstructor(string);
+	
 	
 	void insertarCliente(Cliente*);
 
