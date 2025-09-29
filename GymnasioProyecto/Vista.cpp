@@ -14,7 +14,7 @@ string Vista::menuPrincipal() {
 	s << "2. Ver informes variados." << endl;
 	s << "3. Menu de reportes." << endl;
 	s << "4. Menu de rutinas." << endl;
-	s << "5. menu de clases." << endl;
+	s << "5. Menu de clases." << endl;
 	s << "6. Salir." << endl;
 
 	return s.str();
@@ -29,7 +29,7 @@ string Vista::menuDeCreaciones() {
 	s << "1. Crear y agregar una nueva sucursal PowerLab." << endl;
 	s << "2. Crear y agregar a una sucursal un nuevo cliente." << endl;
 	s << "3. Crear y agregar a una sucursal un nuevo instructor. " << endl;
-	s << "4. Agregar otra especialidad a instructor exitente." << endl;
+	s << "4. Agregar otra especialidad a instructor existente." << endl;
 	s << "5. Asignar instructor EXISTENTE a un cliente EXISTENTE." << endl;
 	s << "6. Volver al menu principal." << endl;
 
@@ -98,23 +98,17 @@ string Vista::menuDeClases() {
 }
 
 string Vista::procesoHecho() {
-
-	stringstream s;
-
-	s << "Proceso hecho satisfactoriamente." << endl;
-	return s.str();
+	return "Proceso hecho satisfactoriamente.\n";
 }
 
 string Vista::procesoError() {
-	stringstream s;
-	s << "ERROR. Algo salio mal. Vuelva a intentarlo mas tarde..." << endl;
-	return s.str();
+	return "ERROR. Algo salio mal. Vuelva a intentarlo mas tarde...\n";
 }
 
 string Vista::tablaEspecialidades() {
 	stringstream s;
 	s << "############################################################################" << endl;
-	s << "Tabla de especialidades. FAVOR DIGITELA COMO SE VEN EN PANTALLA." << endl;
+	s << "Tabla de especialidades. FAVOR DIGITELAS COMO SE VEN EN PANTALLA." << endl;
 	s << "CrossFit" << endl;
 	s << "HIIT" << endl;
 	s << "TRX" << endl;
